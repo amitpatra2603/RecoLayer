@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RecoLayer - Merchant Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "background": "#f7f9fb",
+                    "secondary-fixed": "#6ffbbe",
+                    "surface-container-high": "#e6e8ea",
+                    "on-tertiary-container": "#d4dbf5",
+                    "primary": "#3525cd",
+                    "outline": "#777587",
+                    "tertiary-container": "#586076",
+                    "inverse-surface": "#2d3133",
+                    "surface-dim": "#d8dadc",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed": "#002113",
+                    "surface": "#f7f9fb",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "inverse-on-surface": "#eff1f3",
+                    "surface-container-low": "#f2f4f6",
+                    "outline-variant": "#c7c4d8",
+                    "on-secondary-fixed-variant": "#005236",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#4f46e5",
+                    "on-surface": "#191c1e",
+                    "tertiary-fixed-dim": "#bec6e0",
+                    "on-surface-variant": "#464555",
+                    "primary-fixed": "#e2dfff",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#dae2fd",
+                    "surface-tint": "#4d44e3",
+                    "surface-variant": "#e0e3e5",
+                    "surface-container": "#eceef0",
+                    "inverse-primary": "#c3c0ff",
+                    "surface-container-highest": "#e0e3e5",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#3f465c",
+                    "secondary-container": "#6cf8bb",
+                    "on-tertiary-fixed": "#131b2e",
+                    "on-background": "#191c1e",
+                    "on-primary-fixed": "#0f0069",
+                    "on-tertiary": "#ffffff",
+                    "tertiary": "#41485e",
+                    "on-secondary-container": "#00714d",
+                    "on-primary-container": "#dad7ff",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "secondary": "#006c49",
+                    "surface-bright": "#f7f9fb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "margin-mobile": "20px",
+                    "gutter-mobile": "16px",
+                    "container-max": "1440px",
+                    "gutter-desktop": "24px",
+                    "margin-desktop": "40px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Geist"],
+                    "display-lg": ["Geist"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-md": ["Geist"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Geist"],
+                    "headline-lg": ["Geist"],
+                    "code-sm": ["Geist"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "code-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-geist { font-family: 'Geist', sans-serif; }
+        .sidebar-active { scale: 0.98; transition: transform 0.2s ease; }
+        .card-elevation { border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02); }
+        .custom-chart-gradient { background: linear-gradient(180deg, rgba(53, 37, 205, 0.05) 0%, rgba(53, 37, 205, 0) 100%); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<div class="flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-screen w-64 bg-surface-container-low border-r border-outline-variant p-4 space-y-2 z-50">
+<div class="flex items-center gap-3 px-2 py-4 mb-4">
+<img alt="RecoLayer Logo" class="w-8 h-8 rounded-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAW0BgO8BVzAyxGZgkkQ80-vgppmfd16pKptFF3C27JJhLlU_ZCqNGhkAciRECsXXh8JQU5fE-L8Uee45iGVaQUgPREF6aIILb8cU_BdaNTxERSs9UuRxCSnJSDXNl_hcUzZEtTSgtltIbBY-P16-TPkGGJPLBoVbCFQPDHmvuzYQ2xpx4ml-HN0voHRtot-GsQq4QDQ5iPw4R5nwFRDcRJexjb9AZzIRxIIVwchdN7GuGBKGTT4L9t5pelShbDt-6_ILpKkgIHeaCa"/>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md font-black text-on-surface">Merchant Admin</span>
+<span class="font-label-md text-label-md text-on-surface-variant opacity-70">Standard Plan</span>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Overview: Active -->
+<a class="flex items-center gap-3 bg-primary-container text-on-primary-container rounded-xl p-3 sidebar-active" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant p-3 hover:bg-surface-container-high rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md text-label-md">Catalog</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant p-3 hover:bg-surface-container-high rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">event_list</span>
+<span class="font-label-md text-label-md">Events</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant p-3 hover:bg-surface-container-high rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-label-md text-label-md">Recommendations</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant p-3 hover:bg-surface-container-high rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant p-3 hover:bg-surface-container-high rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="pt-4 border-t border-outline-variant space-y-1">
+<div class="bg-primary/5 rounded-xl p-4 mb-4">
+<p class="font-label-md text-label-md text-primary font-bold mb-1">Upgrade Plan</p>
+<p class="text-[12px] text-on-surface-variant mb-3">Unlock advanced A/B testing and custom algorithms.</p>
+<button class="w-full bg-primary text-on-primary text-[12px] font-bold py-2 rounded-lg hover:opacity-90 transition-opacity">Upgrade Now</button>
+</div>
+<a class="flex items-center gap-3 text-on-surface-variant p-3 hover:bg-surface-container-high rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-md text-label-md">Documentation</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant p-3 hover:bg-surface-container-high rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col overflow-y-auto bg-background">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-gutter-desktop py-4 bg-surface border-b border-outline-variant sticky top-0 z-40">
+<div class="flex items-center gap-4">
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">Dashboard Overview</h1>
+<div class="flex gap-4 ml-8">
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1">
+                            Tenant: <span class="text-primary font-bold">Acme Corp</span>
+</span>
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1">
+                            API: <span class="text-secondary font-bold">Online</span>
+</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-surface-container rounded-full transition-all text-on-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 hover:bg-surface-container rounded-full transition-all text-on-surface-variant">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a middle-aged male merchant executive with a friendly expression. He is wearing a minimalist navy blue blazer and white shirt against a clean, out-of-focus modern office background. The lighting is soft and natural, emphasizing a high-end corporate professional aesthetic consistent with a data-driven platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDatqfryFbsn5zmEO7poUEaVlUeWnIU3UVGB4jC5Rs82DsCm7HAsbABPcP6xbfV6qWTdN4Bg89Ut26eN7nctz87AAE_5zzcNxmkZLastOMhQkBSjkoVYhewvrxRsIfbBzz_jxpfH14zikac1jV0PUtMaWXBtwVU-J7SDu7tsITCbgW-yPiHriQSLgywmoxaZAkxEBd3EREomMLNuvY1IQsgeZpDN_P3BX0tzEErRd7YfpdZ_dnQ0PUtq4K6V5ENFt-1K7FQn4QT1O6H"/>
+</div>
+</div>
+</header>
+<div class="p-margin-desktop space-y-8 max-w-container-max">
+<!-- KPI Section -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-desktop">
+<!-- Revenue -->
+<div class="bg-surface p-6 rounded-xl card-elevation flex flex-col gap-2 group hover:border-primary/50 transition-colors">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant">Total Revenue</span>
+<span class="material-symbols-outlined text-primary">payments</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-lg text-headline-lg font-bold">$1,284,500</span>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">trending_up</span>
+<span class="text-secondary font-bold text-body-sm">+8.4%</span>
+<span class="text-on-surface-variant text-[12px] ml-1">vs last month</span>
+</div>
+</div>
+</div>
+<!-- Uplift -->
+<div class="bg-surface p-6 rounded-xl card-elevation flex flex-col gap-2 border-l-4 border-l-primary group">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant">Reco Conversion Uplift</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-lg text-headline-lg font-bold text-primary">+12.5%</span>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[16px] text-primary">star</span>
+<span class="text-primary font-bold text-body-sm">Peak Performance</span>
+<span class="text-on-surface-variant text-[12px] ml-1">Algorithm v2.4</span>
+</div>
+</div>
+</div>
+<!-- Impressions -->
+<div class="bg-surface p-6 rounded-xl card-elevation flex flex-col gap-2 group">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant">Total Impressions</span>
+<span class="material-symbols-outlined text-on-surface-variant">visibility</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-lg text-headline-lg font-bold">4.2M</span>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">remove</span>
+<span class="text-on-surface-variant font-bold text-body-sm">Stable</span>
+<span class="text-on-surface-variant text-[12px] ml-1">last 7 days</span>
+</div>
+</div>
+</div>
+<!-- CTR -->
+<div class="bg-surface p-6 rounded-xl card-elevation flex flex-col gap-2 group">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant">Click-Through Rate</span>
+<span class="material-symbols-outlined text-on-surface-variant">ads_click</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-lg text-headline-lg font-bold">24.8%</span>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">trending_up</span>
+<span class="text-secondary font-bold text-body-sm">+2.1%</span>
+<span class="text-on-surface-variant text-[12px] ml-1">vs target</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Chart & Trends Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-desktop">
+<div class="lg:col-span-2 bg-surface p-6 rounded-xl card-elevation">
+<div class="flex justify-between items-center mb-8">
+<h3 class="font-headline-md text-headline-md text-on-surface">Revenue: With vs Without RecoLayer</h3>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="font-label-md text-label-md text-on-surface-variant">With RecoLayer</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-outline-variant"></div>
+<span class="font-label-md text-label-md text-on-surface-variant">Organic baseline</span>
+</div>
+</div>
+</div>
+<!-- Simulated Line Chart -->
+<div class="relative h-64 w-full flex items-end justify-between px-2 pt-4 group">
+<div class="absolute inset-x-0 bottom-0 h-[1px] bg-outline-variant"></div>
+<!-- Chart Data Points (Simulated with Bars/SVG overlay) -->
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 1000 200">
+<!-- Organic Baseline Path -->
+<path d="M0 160 Q 150 140, 300 150 T 600 130 T 1000 145" fill="none" stroke="#c7c4d8" stroke-dasharray="4" stroke-width="2"></path>
+<!-- RecoLayer Path -->
+<path d="M0 160 Q 150 120, 300 100 T 600 60 T 1000 40" fill="none" stroke="#3525cd" stroke-width="3"></path>
+<!-- Gradient Fill for RecoLayer -->
+<path d="M0 160 Q 150 120, 300 100 T 600 60 T 1000 40 V 200 H 0 Z" fill="url(#chartGrad)" opacity="0.1"></path>
+<defs>
+<lineargradient id="chartGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#3525cd"></stop>
+<stop offset="100%" stop-color="#3525cd" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+</svg>
+<!-- X-Axis Labels -->
+<div class="absolute -bottom-6 w-full flex justify-between font-label-md text-[11px] text-on-surface-variant uppercase tracking-wider">
+<span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+</div>
+</div>
+</div>
+<!-- Performance Sidebar -->
+<div class="bg-surface p-6 rounded-xl card-elevation">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6">Algorithm Distribution</h3>
+<div class="space-y-6">
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md">Collaborative Filtering</span>
+<span class="font-label-md text-label-md font-bold">42%</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 42%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md">Visual Similarity</span>
+<span class="font-label-md text-label-md font-bold">28%</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary-fixed-dim" style="width: 28%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md">Deep Sequential</span>
+<span class="font-label-md text-label-md font-bold">18%</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container" style="width: 18%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md">Cold Start heuristic</span>
+<span class="font-label-md text-label-md font-bold">12%</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-outline-variant" style="width: 12%"></div>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-outline-variant">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-secondary-container rounded-lg">
+<span class="material-symbols-outlined text-on-secondary-container">bolt</span>
+</div>
+<div>
+<p class="font-label-md text-label-md font-bold">Smart Optimize</p>
+<p class="text-[12px] text-on-surface-variant">Enabled: Auto-tuning active</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Top Performing Strategies Table -->
+<div class="bg-surface rounded-xl card-elevation overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface">Top Performing Strategies</h3>
+<button class="flex items-center gap-2 text-primary font-bold text-label-md hover:underline">
+                            View All Strategy Metrics
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">
+<th class="px-6 py-4 font-bold">Strategy Name</th>
+<th class="px-6 py-4 font-bold">Conversion Rate</th>
+<th class="px-6 py-4 font-bold">Avg. Order Value</th>
+<th class="px-6 py-4 font-bold">Total Revenue</th>
+<th class="px-6 py-4 font-bold">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-lowest transition-colors cursor-pointer group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">shopping_cart_checkout</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-bold">Frequently Bought Together</span>
+<span class="text-xs text-on-surface-variant">Cart &amp; Product Page</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 font-code-sm text-code-sm text-secondary font-bold">8.42%</td>
+<td class="px-6 py-5 font-body-sm text-body-sm">$142.50</td>
+<td class="px-6 py-5 font-body-sm text-body-sm font-bold text-on-surface">$428,200</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-container text-on-secondary-container">
+                                            Active
+                                        </span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors cursor-pointer">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">layers</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-bold">Similar Products</span>
+<span class="text-xs text-on-surface-variant">Product Details Page</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 font-code-sm text-code-sm text-secondary font-bold">6.15%</td>
+<td class="px-6 py-5 font-body-sm text-body-sm">$98.20</td>
+<td class="px-6 py-5 font-body-sm text-body-sm font-bold text-on-surface">$312,940</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-container text-on-secondary-container">
+                                            Active
+                                        </span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors cursor-pointer">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">history</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-bold">Recently Viewed</span>
+<span class="text-xs text-on-surface-variant">Homepage Banner</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 font-code-sm text-code-sm text-secondary font-bold">4.88%</td>
+<td class="px-6 py-5 font-body-sm text-body-sm">$112.00</td>
+<td class="px-6 py-5 font-body-sm text-body-sm font-bold text-on-surface">$184,100</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-container text-on-secondary-container">
+                                            Active
+                                        </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="w-full py-8 px-margin-desktop flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto mt-auto border-t border-outline-variant">
+<div class="flex flex-col items-center md:items-start gap-2 mb-4 md:mb-0">
+<span class="text-label-md font-headline-md font-bold text-on-surface">RecoLayer</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2024 RecoLayer Platform. All rights reserved.</p>
+</div>
+<div class="flex gap-6">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Cookie Settings</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Contact Us</a>
+</div>
+</footer>
+</main>
+</div>
+<!-- Floating Action Button: Contextual Dashboard Actions -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-50 group">
+<span class="material-symbols-outlined text-3xl">add</span>
+<span class="absolute right-full mr-4 bg-inverse-surface text-inverse-on-surface px-3 py-1 rounded-lg text-sm font-bold opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap">Create Campaign</span>
+</button>
+<script>
+        // Simple Interaction: Tooltip simulations or hover effects
+        document.querySelectorAll('.card-elevation').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-2px)';
+                card.style.transition = 'transform 0.2s cubic-bezier(0.4, 0, 0.2, 1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0px)';
+            });
+        });
+    </script>
+</body></html>

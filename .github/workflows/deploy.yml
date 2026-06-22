@@ -1,0 +1,73 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+
+env:
+  AWS_REGION: ap-south-1
+  ECR_REGISTRY: ${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.ap-south-1.amazonaws.com
+
+jobs:
+  deploy-api:
+    name: Deploy API
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'pnpm'
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Check if API affected
+        id: check
+        run: |
+          AFFECTED=$(pnpm nx show projects --affected --base=HEAD~1 --head=HEAD)
+          echo "affected=${AFFECTED}" >> $GITHUB_OUTPUT
+          if echo "$AFFECTED" | grep -q "api"; then
+            echo "deploy=true" >> $GITHUB_OUTPUT
+          else
+            echo "deploy=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Configure AWS credentials
+        if: steps.check.outputs.deploy == 'true'
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Login to ECR
+        if: steps.check.outputs.deploy == 'true'
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push API image
+        if: steps.check.outputs.deploy == 'true'
+        run: |
+          docker build \
+            -f infra/docker/Dockerfile.api \
+            -t $ECR_REGISTRY/recolayer-api:${{ github.sha }} \
+            -t $ECR_REGISTRY/recolayer-api:latest \
+            .
+          docker push $ECR_REGISTRY/recolayer-api:${{ github.sha }}
+          docker push $ECR_REGISTRY/recolayer-api:latest
+
+      - name: Deploy to ECS
+        if: steps.check.outputs.deploy == 'true'
+        run: |
+          aws ecs update-service \
+            --cluster recolayer-production \
+            --service recolayer-api \
+            --force-new-deployment \
+            --region ${{ env.AWS_REGION }}

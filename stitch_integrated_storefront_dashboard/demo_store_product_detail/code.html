@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ultra-Wide Curved Monitor | RecoLayer Demo Store</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+        }
+        .product-hover-card:hover .hover-overlay {
+            opacity: 1;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "background": "#f7f9fb",
+                        "secondary-fixed": "#6ffbbe",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary-container": "#d4dbf5",
+                        "primary": "#3525cd",
+                        "outline": "#777587",
+                        "tertiary-container": "#586076",
+                        "inverse-surface": "#2d3133",
+                        "surface-dim": "#d8dadc",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#4edea3",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed": "#002113",
+                        "surface": "#f7f9fb",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-container-low": "#f2f4f6",
+                        "outline-variant": "#c7c4d8",
+                        "on-secondary-fixed-variant": "#005236",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#4f46e5",
+                        "on-surface": "#191c1e",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "on-surface-variant": "#464555",
+                        "primary-fixed": "#e2dfff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#dae2fd",
+                        "surface-tint": "#4d44e3",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container": "#eceef0",
+                        "inverse-primary": "#c3c0ff",
+                        "surface-container-highest": "#e0e3e5",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "secondary-container": "#6cf8bb",
+                        "on-tertiary-fixed": "#131b2e",
+                        "on-background": "#191c1e",
+                        "on-primary-fixed": "#0f0069",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#41485e",
+                        "on-secondary-container": "#00714d",
+                        "on-primary-container": "#dad7ff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "secondary": "#006c49",
+                        "surface-bright": "#f7f9fb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "margin-mobile": "20px",
+                        "gutter-mobile": "16px",
+                        "container-max": "1440px",
+                        "gutter-desktop": "24px",
+                        "margin-desktop": "40px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-md": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "code-sm": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "code-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background font-body-md text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation Bar -->
+<header class="bg-surface sticky top-0 z-50 border-b border-outline-variant">
+<div class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-2">
+<img alt="RecoLayer Logo" class="w-10 h-10 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAW0BgO8BVzAyxGZgkkQ80-vgppmfd16pKptFF3C27JJhLlU_ZCqNGhkAciRECsXXh8JQU5fE-L8Uee45iGVaQUgPREF6aIILb8cU_BdaNTxERSs9UuRxCSnJSDXNl_hcUzZEtTSgtltIbBY-P16-TPkGGJPLBoVbCFQPDHmvuzYQ2xpx4ml-HN0voHRtot-GsQq4QDQ5iPw4R5nwFRDcRJexjb9AZzIRxIIVwchdN7GuGBKGTT4L9t5pelShbDt-6_ILpKkgIHeaCa"/>
+<span class="text-headline-md font-headline-md font-bold text-primary">RecoLayer Demo</span>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors duration-200" href="#">Shop All</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors duration-200" href="#">New Arrivals</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors duration-200" href="#">Best Sellers</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors duration-200" href="#">Categories</a>
+<a class="text-primary font-label-md text-label-md border-b-2 border-primary pb-1" href="#">Sale</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center bg-surface-container px-4 py-2 rounded-full border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48 ml-2" placeholder="Search products..." type="text"/>
+</div>
+<button class="hover:bg-surface-container p-2 rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant">shopping_cart</span>
+</button>
+<button class="hover:bg-surface-container p-2 rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-desktop py-12">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 mb-8 text-on-surface-variant font-label-md text-label-md">
+<a class="hover:text-primary" href="#">Store</a>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<a class="hover:text-primary" href="#">Monitors</a>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-on-surface font-semibold">Ultra-Wide Curved Monitor</span>
+</nav>
+<!-- Product Hero Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-desktop mb-20">
+<!-- Product Images -->
+<div class="lg:col-span-7">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden mb-4">
+<img class="w-full aspect-video object-cover" data-alt="A cinematic, high-resolution product photograph of a sleek 49-inch ultra-wide curved computer monitor. The monitor features a minimalist black frame and is displayed on a clean white desk in a brightly lit, modern home office. Soft, diffused lighting highlights the elegant curve of the screen, reflecting a subtle indigo and teal ambient glow. The background is a soft-focus minimalist interior with a professional, data-centric corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzzd6wWAUiKun7BBP0_zfX8hqI9CZIlyiDuDZFlG9rQWmZLysGy-imZvwT3_KzqKJrxCnt18u-pfwE41_IYZo7-TY9DIgadV_QFPX-vJ-v_CdVQeTxyRs9xgYcmHGwZ3Me_gOXLW50KJhmwCR2pqAWaQ0ZtU4DCsvIJidHJCgZTASe2Iof4bbCJR33NLeQjRkdFNmwO242VhOH1gdvikp3vMXzV4OFbYFsZhWYdbzE9AtBzzXxvuBETN8RPXElx8uJG7hVi502KjNC"/>
+</div>
+<div class="grid grid-cols-4 gap-4">
+<div class="border-2 border-primary rounded-lg overflow-hidden bg-surface-container-lowest">
+<img class="w-full aspect-square object-cover" data-alt="Close-up macro shot focusing on the edge and curvature of a high-end curved monitor. The lighting is clean and professional, using cool indigo tones to emphasize the premium metallic finish. The overall vibe is technical and sophisticated, matching a corporate modern design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdzlOcR0BxT0vPjYhIdmz0isnusriXPjwgO6GPWLthhTONKSGnZofp-4efmL8aaxdUl-Z-1Aao3sseHbwtTPMQKzExqxRmZ6esB6XtUoNFc6MIrJcc4lmFQAZakNCyBc2ai3EIohfvesadyvn9qC9EeM57KPO8IfJ8L4rQ83RU5Kbr737NLjQpdHbhF1dsYlTa8pwFO6VdYk4-tCqvppXy4OZkCsHsjUmGGmh7E82wDe1pTUl9Vs3dY_EPbjKjespNgoMv6UZ0X3mS"/>
+</div>
+<div class="border border-outline-variant rounded-lg overflow-hidden bg-surface-container-lowest opacity-60 hover:opacity-100 transition-opacity cursor-pointer">
+<img class="w-full aspect-square object-cover" data-alt="A rear view of a modern ultra-wide monitor showing a clean cable management system and a robust, minimalist stand. The setting is a minimalist tech workspace with high-key lighting. The color palette is dominated by neutral greys and crisp whites with a high-performance developer tool aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaPR5ZQrokBfJRrvfo_zpWIu0FIlmP0c0VY-xAeBLcy2JfbdU4PjJiGVQuXAoOfTBGj_j8uLuiRhbdAJQaN4kCWYjqrnCxYjR6mmvHp-iuAFItvDjBTTXk_GtusrI92qef6FNaW1OG-nt6gygcAgi73Lk5KddZ0XYpA42flXJrqmW2PfNTE7ziB3SP-8bwdfcKKOFde0pE_sKFKRnpsUf623x5LGjvOXdJAV17hyCecW9XhNMF3aVLYAggD2DiYuLKaCq6F0rqE7UZ"/>
+</div>
+<div class="border border-outline-variant rounded-lg overflow-hidden bg-surface-container-lowest opacity-60 hover:opacity-100 transition-opacity cursor-pointer">
+<img class="w-full aspect-square object-cover" data-alt="A split-screen view showing the multitasking capabilities of an ultra-wide monitor, displaying code on one side and data visualization charts on the other. The lighting is sharp and analytical, reinforcing a professional RaaS platform identity. Teal and indigo data lines are prominent on the screen." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-QGYBh6KrxI1ugoLCxU8yTE88yx0qf311020bpyhWwns8HQx8OyeXs1h7Uwm-hvQHyF_36yUSiWfWKhLwEGglvNXzd5mohSzU4-6eJ-9Tv5uVi1xRW1oZ2PR_7Rl_QI9JTd4DZ_NSK5NzDo5PBVG2h3rQyVrHOSWzqIR07UtwAroG876gwZwlz3cv_be554P3dl9q7ypN1KmwEmKRfiv4IUsRFwGEhd8zWzYzMVGsM-Eh6M2GAItRDsZEPR-47tiZMaO-N4C7GrSw"/>
+</div>
+<div class="border border-outline-variant rounded-lg overflow-hidden bg-surface-container-lowest opacity-60 hover:opacity-100 transition-opacity cursor-pointer">
+<img class="w-full aspect-square object-cover" data-alt="Lifestyle shot of a designer working at a desk with the curved monitor, featuring a soft ambient lamp in the background. The mood is calm and focused, with a premium corporate feel. Minimalist and clutter-free environment using a white and soft grey palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDB1t892NHFuth84y-SZIzSk_kRYuaDSJvzl_DAvCF528kG4Xas9K1JYuOXkdvGr8XxL0VQvnE3Rltsv9T5ZVvWY4onIyzx0wkorjjklZj8A_q7nEnlPQJyoy7Gg4cPAvodXuWH-1ceotutFi7QY_OMougO0pBL1ZhTsAge94ZkAsfDrwadHQcIK-ELtmDrEe4oaKewE7b__SvZKaQewf4WVOOIO5ZHzLQFngaD21rPx_fI47gV_QEPJyqZHqJ0tvjz0urK1ADlMSUf"/>
+</div>
+</div>
+</div>
+<!-- Product Details -->
+<div class="lg:col-span-5 flex flex-col">
+<div class="mb-2 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md w-fit">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                    Top Rated
+                </div>
+<h1 class="font-headline-lg text-headline-lg mb-2 text-on-surface">Ultra-Wide Curved Monitor</h1>
+<p class="text-on-surface-variant font-body-md text-body-md mb-6 leading-relaxed">
+                    Experience unparalleled immersion with our 49-inch curved masterpiece. Designed for developers and data analysts who demand extreme clarity and expansive horizontal screen real-estate. Featuring a 144Hz refresh rate and 99% sRGB color accuracy.
+                </p>
+<div class="flex items-center gap-4 mb-8">
+<span class="font-display-lg text-display-lg text-primary">$1,299.00</span>
+<span class="text-on-surface-variant line-through font-body-md text-body-md">$1,499.00</span>
+<span class="bg-error-container text-on-error-container px-2 py-1 rounded text-xs font-bold">-15%</span>
+</div>
+<div class="space-y-4 mb-8 border-y border-outline-variant py-6">
+<div class="flex items-center gap-4">
+<span class="w-24 font-label-md text-on-surface-variant">Shipping</span>
+<span class="font-body-md text-on-surface">Free Express Delivery</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="w-24 font-label-md text-on-surface-variant">Warranty</span>
+<span class="font-body-md text-on-surface">3 Years Limited Warranty</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="w-24 font-label-md text-on-surface-variant">Status</span>
+<span class="text-secondary font-semibold font-body-md flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                            In Stock
+                        </span>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="flex-1 bg-primary text-on-primary font-label-md text-label-md py-4 px-8 rounded-xl hover:shadow-lg transition-all active:scale-[0.98]">
+                        Add to Cart
+                    </button>
+<button class="border border-outline text-on-surface font-label-md text-label-md py-4 px-6 rounded-xl hover:bg-surface-container transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Frequently Bought Together (RecoLayer Powered) -->
+<section class="mb-20">
+<div class="bg-surface-container-low rounded-3xl p-8 md:p-12 border border-outline-variant shadow-sm overflow-hidden relative">
+<!-- Branding Accent -->
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<img alt="RecoLayer Branding Accent" class="w-32 h-32" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAW0BgO8BVzAyxGZgkkQ80-vgppmfd16pKptFF3C27JJhLlU_ZCqNGhkAciRECsXXh8JQU5fE-L8Uee45iGVaQUgPREF6aIILb8cU_BdaNTxERSs9UuRxCSnJSDXNl_hcUzZEtTSgtltIbBY-P16-TPkGGJPLBoVbCFQPDHmvuzYQ2xpx4ml-HN0voHRtot-GsQq4QDQ5iPw4R5nwFRDcRJexjb9AZzIRxIIVwchdN7GuGBKGTT4L9t5pelShbDt-6_ILpKkgIHeaCa"/>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4 relative z-10">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Frequently Bought Together</h2>
+<p class="text-on-surface-variant font-body-md">Recommended by RecoLayer AI based on thousands of setups</p>
+</div>
+<div class="bg-white px-4 py-2 rounded-full border border-primary/20 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="text-primary font-bold text-sm">Bundle Discount Applied</span>
+</div>
+</div>
+<div class="flex flex-col lg:flex-row items-center gap-8 relative z-10">
+<div class="flex flex-wrap md:flex-nowrap items-center justify-center gap-4 flex-1">
+<!-- Main Item -->
+<div class="w-40 text-center">
+<div class="bg-white p-4 rounded-2xl border border-outline-variant mb-3">
+<img class="w-full aspect-square object-contain" data-alt="A small thumbnail representing the ultra-wide curved monitor. Minimalist design, technical aesthetic, high contrast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaZK_6JjrGTcYvPKmUxwriq2PXG1rghTqt31uc4uvTKojJwWw4toJxwqZB_TOZUf-U_mYm_eCw-DtfSQ6bAuT1pDW_rx-HvjK-xLbirq9eal72U1H3EERnDtfev90bUnwE6PMUtvIad1BhAdGTya8LzvK0Lyqj8ZtQPdhjdwLd7lBqgefR3Q7RRRDeq3Nmb3n9m2xkU-bGs04F1_tOQmFIOpDSTs2vXYHJvndNvXZp3_Wpb0KNlRh7mc23P0UzCVLFAvmQZ7Rergp3"/>
+</div>
+<p class="font-label-md text-xs text-on-surface-variant truncate">This Item</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant font-bold">add</span>
+<!-- Rec 1 -->
+<div class="w-40 text-center">
+<div class="bg-white p-4 rounded-2xl border border-outline-variant mb-3 hover:border-primary transition-colors cursor-pointer group">
+<img class="w-full aspect-square object-contain group-hover:scale-105 transition-transform" data-alt="A professional-grade heavy-duty gas spring monitor arm in matte black. The lighting is clean, bright, and professional, emphasizing the high-quality industrial design. Modern corporate workspace aesthetic with cool blue accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvAL82OwW6AFJrdlnO3gYnCvs-3hFQN5LZWzZ8cWVrMhl4vTydQjk6uuajsUDJhBkYVYlnD3-lC7gOmoy9q_hT_wbMYmS3Y4p49WNW3Mzhg7iBj2E1N_Ok9pEBNNXp3-F4Cs9ILFciCLlDrStOuVMsNQ2n74Dpo1Mt-MFjXAd6PgfPSLHk9N9GXS9GdBLPeI_5Ym5p1BBfUdW3kx0IOyu2xJry9XqH_GT9mMQG3pHaGUiRC4WEwdhdTpwQWORm6QyrtM07jkqH3nlu"/>
+</div>
+<p class="font-label-md text-xs text-on-surface truncate">Dual Monitor Arm</p>
+<p class="font-bold text-primary">$189.00</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant font-bold">add</span>
+<!-- Rec 2 -->
+<div class="w-40 text-center">
+<div class="bg-white p-4 rounded-2xl border border-outline-variant mb-3 hover:border-primary transition-colors cursor-pointer group">
+<img class="w-full aspect-square object-contain group-hover:scale-105 transition-transform" data-alt="A premium 8K Gold-Plated HDMI 2.1 cable with a braided nylon jacket. The image is a sharp product studio shot with clear lighting highlighting the texture and connectors. Colors are deep grey with golden accents, matching a tech-forward design style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQAB5II_iExkXF5YJ7tOuUjy5IABV9H3zRDGnFzeV_cr8UYpJzk00D-pnCoyU_q9wsDsDJK8tewZ8COEAKLcXIfNTIBE6DL9lTckoBNIF0T1kaMGp55teBm7SLDHxAN-fq9PB_K3fKaEP5niKmlBZbsLlN53BfemAm_Jfl9T7tujgyE24c5S2zFs9tWgR9DXu5QeuNlCM-zyKKakhkT186uUwCr8HVtBcEgqOjjqZq24_cxunnVaUKdZ_lXpJsDUrGG3vzZgA60dy3"/>
+</div>
+<p class="font-label-md text-xs text-on-surface truncate">8K HDMI Cable</p>
+<p class="font-bold text-primary">$29.00</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant font-bold">add</span>
+<!-- Rec 3 -->
+<div class="w-40 text-center">
+<div class="bg-white p-4 rounded-2xl border border-outline-variant mb-3 hover:border-primary transition-colors cursor-pointer group">
+<img class="w-full aspect-square object-contain group-hover:scale-105 transition-transform" data-alt="A large, minimalist felt desk mat in charcoal grey. The photo is taken from a top-down perspective with soft, even lighting. The aesthetic is clean, professional, and sophisticated, suited for a high-end office setup." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRQWLFkH3NJEsbIZMH30CiGsIlBnXX77OYB6ATjQ2oWys6hxVEnqXiGO5wScUWG4mf4KhJTrvBOSkrE1gHIjJayNFfQDjlL63fRGRQG-COUfv7ZC3XUapkinfmGyU228XrzOcsFn-nmxeWHquGTuKdlarhGrnEY6aHsuPH1Z_ddBkbytF9RH1CK2bhQoqHkHbtmKyRdUQ5BajXvMJ2kCBWeMR1yGn8Q8w23K4SWQDVJ-5Yz1qfqv8j4GMUp8hLS5m4whlHi7VFt_7y"/>
+</div>
+<p class="font-label-md text-xs text-on-surface truncate">Premium Desk Mat</p>
+<p class="font-bold text-primary">$45.00</p>
+</div>
+</div>
+<div class="w-full lg:w-72 bg-white p-6 rounded-2xl border border-outline-variant shadow-sm">
+<p class="text-on-surface-variant text-sm mb-1">Bundle Total</p>
+<div class="flex items-end gap-2 mb-6">
+<span class="text-headline-lg font-headline-lg text-on-surface">$1,562.00</span>
+<span class="text-on-surface-variant line-through text-sm pb-1">$1,762.00</span>
+</div>
+<button class="w-full bg-primary text-on-primary font-bold py-4 rounded-xl flex items-center justify-center gap-2 hover:bg-primary-container transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[20px]">shopping_cart_checkout</span>
+                            Add Bundle to Cart
+                        </button>
+<p class="text-[10px] text-center text-on-surface-variant mt-3 uppercase tracking-widest font-bold">You save $200 with this bundle</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Similar Products Section -->
+<section>
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Similar Products</h2>
+<p class="text-on-surface-variant font-body-md">Hand-picked alternatives for your workspace</p>
+</div>
+<a class="text-primary font-bold hover:underline flex items-center gap-1" href="#">
+                    View All
+                    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-desktop">
+<!-- Product Card 1 -->
+<div class="group bg-white rounded-2xl border border-outline-variant overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1">
+<div class="relative overflow-hidden aspect-[4/5] bg-surface-container">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A minimalist studio photo of a 34-inch flat panel designer monitor. Crisp white background, professional studio lighting with indigo shadow accents. High-end modern corporate tech style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMRFUfR1bZpui1yDEigy8yKq1gh1DjAv1Z4DXtvp2LQ0B3EGSi2-_oVBDty6QYiBArpJjmvEUkulegeXlu9JLdgHfUR-a0unFRzGWTr_Nr9yK1kuSkd9F_NhgGqs7tCSpGi1lEVPmm2_KoKYU8_Bf3FjryDNl1HomShSrUfPlHU_FQcmeDSmS6WsLHQ5u0tc9nTxzbLgsY8c65T8Ievvij7wbL4aqS7zd1z9xmmMfKYLrNOedkLiZtOToJa7q368q8lWhasAYxMTUn"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<button class="bg-white text-primary font-bold px-6 py-2 rounded-full shadow-lg">Quick View</button>
+</div>
+</div>
+<div class="p-6">
+<p class="text-xs text-on-surface-variant font-bold uppercase tracking-wider mb-1">Pro Display</p>
+<h3 class="font-headline-md text-on-surface text-base mb-2">34" Designer Flat Panel</h3>
+<div class="flex justify-between items-center">
+<span class="font-bold text-lg text-primary">$899</span>
+<div class="flex text-secondary-fixed-dim">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 0;">star</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group bg-white rounded-2xl border border-outline-variant overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1">
+<div class="relative overflow-hidden aspect-[4/5] bg-surface-container">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A 27-inch vertical orientation monitor for coding. The image is stylized with technical blue and teal lighting, showing a screen filled with clean lines of code. Professional developer aesthetic, minimalist and high-performance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEAcZODmhY36YcmAnEWmYDbHHeQ1Ks7GXRZ2eM4EPrNf6sSgmgy9jJ_AZodpxcnsZAs9YmtHR2_MO7Xf1Dh_snUbr5glZayI1j_fZQFk5X7c0Ra4nUkqyYUNgaB6UlO8b5Gw49MFqicR0zcmFn3ivk6AYyLVrDkfn5EkY59Iwg0b3_Ceo0q15aagL_FnEef6Tz7q7DqFOvvw0ZgRTbY7EOYrjG8hYOqQAC4ab482fa6-AoFJo_vShA_pTptD_wmxtR_Qhg2DDEVP3X"/>
+</div>
+<div class="p-6">
+<p class="text-xs text-on-surface-variant font-bold uppercase tracking-wider mb-1">Developer Series</p>
+<h3 class="font-headline-md text-on-surface text-base mb-2">27" Coding Pivot Display</h3>
+<div class="flex justify-between items-center">
+<span class="font-bold text-lg text-primary">$449</span>
+<div class="flex text-secondary-fixed-dim">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group bg-white rounded-2xl border border-outline-variant overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1">
+<div class="relative overflow-hidden aspect-[4/5] bg-surface-container">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="High-resolution photo of an 8K resolution 32-inch monitor. The display is vibrant with a color-accurate landscape photo. The surroundings are high-key, modern, and corporate. Lighting is bright and crisp." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYc6T43NDYY0Ua8VoazmK0t5V6puRTt9QN91Flvb3xzbXBaZ4mdkH1E9HQxjR-PDUyuPiROLfLYYRNamrqCN2xFwbumqgAWuVqUQhGaJJI34d0pZgdxe1tuq5hD6Z7aW0DQIbFF_vCB3cn777bBKwVFe11lbTcXnVeORlLAqpujem0cjUXPcn5hneImt-o7B_qWqSZzZoRludUh1SmBNFOBzj60m1QW7FsaPBztfIdv10GpOkxB2X9-VnFo3NhU5SNpfzt7W3TOPRP"/>
+</div>
+<div class="p-6">
+<p class="text-xs text-on-surface-variant font-bold uppercase tracking-wider mb-1">Studio Elite</p>
+<h3 class="font-headline-md text-on-surface text-base mb-2">32" 8K Studio Reference</h3>
+<div class="flex justify-between items-center">
+<span class="font-bold text-lg text-primary">$2,199</span>
+<div class="flex text-secondary-fixed-dim">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 0;">star</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="group bg-white rounded-2xl border border-outline-variant overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1">
+<div class="relative overflow-hidden aspect-[4/5] bg-surface-container">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A 15-inch portable external monitor for travel. The image shows the device in a sleek leather case on a wooden cafe table. Warm but professional lighting, lifestyle aesthetic for the digital nomad." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzwDYRttBCS042hNuEm0CClWMu5TefHus1uiypMuIHsnbmCbuVLp_RTIHf8wCu53bKpq9CBI7gNCde9As6PId5irm-oOjyJGJAIcLPbuVKI1ATsZfgQXs2qm6m7e2WqJaBqwL2H9uRmvuYPooDVGUGK_lDWZlfEg0DyQpxiJW1_l68gfkzf8lpbei6N7E_JkcERSbhVp5GoksbcqLSqWh1H2zhKypIVPbND77G8gYv6bNOZCUPnuFtSqsEnf0mt_jwx639UQTY6XEj"/>
+</div>
+<div class="p-6">
+<p class="text-xs text-on-surface-variant font-bold uppercase tracking-wider mb-1">Portable</p>
+<h3 class="font-headline-md text-on-surface text-base mb-2">15" Nomad Travel Screen</h3>
+<div class="flex justify-between items-center">
+<span class="font-bold text-lg text-primary">$299</span>
+<div class="flex text-secondary-fixed-dim">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 0;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 0;">star</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest border-t border-outline-variant py-12">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+<div class="col-span-1 md:col-span-1">
+<div class="flex items-center gap-2 mb-6">
+<img alt="Footer Logo" class="w-8 h-8 opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAW0BgO8BVzAyxGZgkkQ80-vgppmfd16pKptFF3C27JJhLlU_ZCqNGhkAciRECsXXh8JQU5fE-L8Uee45iGVaQUgPREF6aIILb8cU_BdaNTxERSs9UuRxCSnJSDXNl_hcUzZEtTSgtltIbBY-P16-TPkGGJPLBoVbCFQPDHmvuzYQ2xpx4ml-HN0voHRtot-GsQq4QDQ5iPw4R5nwFRDcRJexjb9AZzIRxIIVwchdN7GuGBKGTT4L9t5pelShbDt-6_ILpKkgIHeaCa"/>
+<span class="text-label-md font-headline-md font-bold text-on-surface">RecoLayer</span>
+</div>
+<p class="text-on-surface-variant font-body-sm text-body-sm leading-relaxed">
+                        Redefining commerce through high-performance recommendation algorithms. Empowering merchants with data-driven insights.
+                    </p>
+</div>
+<div>
+<h4 class="font-label-md text-on-surface font-bold mb-4 uppercase tracking-wider text-xs">Navigation</h4>
+<ul class="space-y-3">
+<li><a class="text-on-surface-variant font-body-sm hover:text-primary transition-colors" href="#">Shop All</a></li>
+<li><a class="text-on-surface-variant font-body-sm hover:text-primary transition-colors" href="#">New Arrivals</a></li>
+<li><a class="text-on-surface-variant font-body-sm hover:text-primary transition-colors" href="#">Best Sellers</a></li>
+<li><a class="text-on-surface-variant font-body-sm hover:text-primary transition-colors" href="#">Merchant Dashboard</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-on-surface font-bold mb-4 uppercase tracking-wider text-xs">Customer Service</h4>
+<ul class="space-y-3">
+<li><a class="text-on-surface-variant font-body-sm hover:text-primary transition-colors" href="#">Support Center</a></li>
+<li><a class="text-on-surface-variant font-body-sm hover:text-primary transition-colors" href="#">Order Tracking</a></li>
+<li><a class="text-on-surface-variant font-body-sm hover:text-primary transition-colors" href="#">Returns &amp; Refunds</a></li>
+<li><a class="text-on-surface-variant font-body-sm hover:text-primary transition-colors" href="#">Contact Us</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-on-surface font-bold mb-4 uppercase tracking-wider text-xs">Connect</h4>
+<div class="flex gap-4 mb-6">
+<a class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">public</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+</a>
+</div>
+</div>
+</div>
+<div class="pt-8 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-on-surface-variant font-body-sm text-body-sm">© 2024 RecoLayer Platform. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="#">Cookie Settings</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interaction for quantity/bundle checkbox logic could go here
+        document.querySelectorAll('.group').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                // Subtle shadow elevation animation handled by Tailwind classes
+            });
+        });
+    </script>
+</body></html>

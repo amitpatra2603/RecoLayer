@@ -1,0 +1,55 @@
+# ─── Stage 1: Dependencies ────────────────────────────────────────────────────
+FROM node:20-alpine AS deps
+WORKDIR /app
+
+RUN corepack enable && corepack prepare pnpm@latest --activate
+
+COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
+COPY apps/dashboard/package.json ./apps/dashboard/
+COPY libs/shared-types/package.json ./libs/shared-types/
+COPY libs/ui/package.json ./libs/ui/
+COPY libs/utils/package.json ./libs/utils/
+COPY libs/constants/package.json ./libs/constants/
+
+RUN pnpm install --frozen-lockfile --filter @recolayer/dashboard...
+
+# ─── Stage 2: Build ───────────────────────────────────────────────────────────
+FROM node:20-alpine AS builder
+WORKDIR /app
+
+RUN corepack enable && corepack prepare pnpm@latest --activate
+
+COPY --from=deps /app/node_modules ./node_modules
+COPY --from=deps /app/apps/dashboard/node_modules ./apps/dashboard/node_modules
+
+COPY tsconfig.base.json nx.json ./
+COPY apps/dashboard ./apps/dashboard
+COPY libs ./libs
+
+ENV NEXT_TELEMETRY_DISABLED=1
+
+RUN pnpm nx build dashboard
+
+# ─── Stage 3: Production ──────────────────────────────────────────────────────
+FROM node:20-alpine AS runner
+WORKDIR /app
+
+RUN addgroup --system --gid 1001 nodejs && \
+    adduser --system --uid 1001 nextjs
+
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+
+COPY --from=builder /app/apps/dashboard/public ./public
+COPY --from=builder --chown=nextjs:nodejs /app/dist/apps/dashboard/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/dist/apps/dashboard/.next/static ./.next/static
+
+USER nextjs
+
+EXPOSE 3000
+ENV PORT=3000
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
+  CMD wget -qO- http://localhost:3000/ || exit 1
+
+CMD ["node", "server.js"]

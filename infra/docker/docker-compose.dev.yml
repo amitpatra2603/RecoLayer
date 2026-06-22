@@ -1,0 +1,50 @@
+# Development override — only starts infrastructure services (no app containers)
+# Usage: docker compose -f infra/docker/docker-compose.dev.yml up -d
+name: recolayer-dev
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: recolayer_postgres_dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: recolayer
+      POSTGRES_USER: recolayer
+      POSTGRES_PASSWORD: recolayer_dev_password
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U recolayer']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  neo4j:
+    image: neo4j:5-community
+    container_name: recolayer_neo4j_dev
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: neo4j/recolayer_neo4j_password
+      NEO4J_PLUGINS: '["apoc"]'
+      NEO4J_dbms_security_procedures_unrestricted: apoc.*
+    ports:
+      - '7474:7474'
+      - '7687:7687'
+    volumes:
+      - neo4j_dev_data:/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: recolayer_redis_dev
+    restart: unless-stopped
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis_dev_data:/data
+
+volumes:
+  postgres_dev_data:
+  neo4j_dev_data:
+  redis_dev_data:

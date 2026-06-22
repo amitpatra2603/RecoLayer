@@ -1,0 +1,57 @@
+{
+  "name": "recolayer",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "nx run-many -t dev --parallel",
+    "dev:api": "nx dev api",
+    "dev:dashboard": "nx dev dashboard",
+    "dev:store": "nx dev store",
+    "build": "nx run-many -t build",
+    "build:affected": "nx affected -t build --base=origin/main",
+    "test": "nx run-many -t test --parallel=4",
+    "test:affected": "nx affected -t test --base=origin/main",
+    "lint": "nx run-many -t lint",
+    "lint:affected": "nx affected -t lint --base=origin/main",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,yaml,yml}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md,yaml,yml}\"",
+    "typecheck": "nx run-many -t typecheck",
+    "graph": "nx graph",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@nx/eslint": "^20.0.0",
+    "@nx/jest": "^20.0.0",
+    "@nx/js": "^20.0.0",
+    "@nx/nest": "^20.0.0",
+    "@nx/next": "^20.0.0",
+    "@nx/react": "^20.0.0",
+    "@swc-node/register": "^1.9.0",
+    "@swc/core": "^1.5.0",
+    "@swc/helpers": "^0.5.11",
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.14.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^9.0.0",
+    "eslint-config-prettier": "^9.1.0",
+    "husky": "^9.0.11",
+    "jest": "^29.7.0",
+    "jest-environment-node": "^29.7.0",
+    "lint-staged": "^15.2.0",
+    "nx": "^20.0.0",
+    "prettier": "^3.3.0",
+    "ts-jest": "^29.2.0",
+    "tslib": "^2.6.3",
+    "typescript": "^5.5.0"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx}": ["eslint --fix", "prettier --write"],
+    "*.{json,md,yaml,yml}": ["prettier --write"]
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@9.0.0"
+}

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RecoLayer Demo Store | Premium Tech Accessories</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "background": "#f7f9fb",
+                        "secondary-fixed": "#6ffbbe",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary-container": "#d4dbf5",
+                        "primary": "#3525cd",
+                        "outline": "#777587",
+                        "tertiary-container": "#586076",
+                        "inverse-surface": "#2d3133",
+                        "surface-dim": "#d8dadc",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#4edea3",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed": "#002113",
+                        "surface": "#f7f9fb",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-container-low": "#f2f4f6",
+                        "outline-variant": "#c7c4d8",
+                        "on-secondary-fixed-variant": "#005236",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#4f46e5",
+                        "on-surface": "#191c1e",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "on-surface-variant": "#464555",
+                        "primary-fixed": "#e2dfff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#dae2fd",
+                        "surface-tint": "#4d44e3",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container": "#eceef0",
+                        "inverse-primary": "#c3c0ff",
+                        "surface-container-highest": "#e0e3e5",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "secondary-container": "#6cf8bb",
+                        "on-tertiary-fixed": "#131b2e",
+                        "on-background": "#191c1e",
+                        "on-primary-fixed": "#002113",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#41485e",
+                        "on-secondary-container": "#00714d",
+                        "on-primary-container": "#dad7ff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "secondary": "#006c49",
+                        "surface-bright": "#f7f9fb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "margin-mobile": "20px",
+                        "gutter-mobile": "16px",
+                        "container-max": "1440px",
+                        "gutter-desktop": "24px",
+                        "margin-desktop": "40px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-md": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "code-sm": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "code-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .product-card:hover .hover-image { opacity: 1; }
+        .product-card .hover-image { opacity: 0; transition: opacity 0.3s ease; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="bg-surface docked full-width top-0 border-b border-outline-variant z-50 sticky">
+<div class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-container-max mx-auto">
+<!-- Brand Logo -->
+<div class="flex items-center gap-3">
+<img alt="RecoLayer Logo" class="h-8 w-8 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAW0BgO8BVzAyxGZgkkQ80-vgppmfd16pKptFF3C27JJhLlU_ZCqNGhkAciRECsXXh8JQU5fE-L8Uee45iGVaQUgPREF6aIILb8cU_BdaNTxERSs9UuRxCSnJSDXNl_hcUzZEtTSgtltIbBY-P16-TPkGGJPLBoVbCFQPDHmvuzYQ2xpx4ml-HN0voHRtot-GsQq4QDQ5iPw4R5nwFRDcRJexjb9AZzIRxIIVwchdN7GuGBKGTT4L9t5pelShbDt-6_ILpKkgIHeaCa"/>
+<span class="text-headline-md font-headline-md font-bold text-primary">RecoLayer Demo</span>
+</div>
+<!-- Navigation Links -->
+<div class="hidden md:flex items-center gap-8">
+<a class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1 transition-all" href="#">Shop All</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">New Arrivals</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Best Sellers</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Categories</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Sale</a>
+</div>
+<!-- Trailing Icons -->
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+</button>
+<button class="p-2 hover:bg-surface-container rounded-full transition-colors relative">
+<span class="material-symbols-outlined text-on-surface-variant">shopping_cart</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+<button class="p-2 hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">account_circle</span>
+</button>
+</div>
+</div>
+</nav>
+<main>
+<!-- Hero Section: Premium Tech Accessories -->
+<section class="relative h-[85vh] flex items-center overflow-hidden bg-surface-container-lowest">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center opacity-90 scale-105 animate-[pulse_10s_infinite]" data-alt="A high-end cinematic photograph of minimalist titanium and leather tech accessories arranged on a clean marble surface. Soft, directional sunlight creates elegant shadows. The aesthetic is extremely clean and premium, featuring a palette of cool grays, deep indigos, and brushed metals. The atmosphere is quiet, sophisticated, and focused on material excellence." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCBvYjmi1tt2PiHQE72iDzWIYpNXa01yY0iV78M3yG6FGT1bZegk7q5-DGXUDwf9nEoCJfsyyIfFb1XVUh1ipTpFR-vUWmgkzIypzN8Dz8k9R6Oe8vvoscoLIgTsAlp6vGIbLM4zoEqEdt-22N89jblWZKCZKEl52drVxWMRI2HLEE3CHZA2YyllhDKM-m-VprdEh-o72Q2sGClFAw051M6FxqW6FD8mlep6ZUD1w-NfFUCZ2TlQYrxv8VfWSuKjWpKV2T-z5zWO1e8')"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-background via-background/40 to-transparent"></div>
+</div>
+<div class="relative z-10 px-margin-desktop max-w-container-max mx-auto w-full">
+<div class="max-w-2xl space-y-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">The 2024 Collection</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface leading-tight">
+                        Engineered for the <br/><span class="text-primary italic">Modern Creator.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">
+                        Experience the perfect intersection of high-performance technical specs and refined architectural aesthetics. Our tech accessories are crafted for those who demand precision.
+                    </p>
+<div class="flex items-center gap-4 pt-4">
+<button class="px-8 py-4 bg-primary text-on-primary rounded-full font-label-md text-label-md hover:shadow-lg hover:shadow-primary/20 transition-all active:scale-95">
+                            Shop The Collection
+                        </button>
+<button class="px-8 py-4 border border-outline-variant text-on-surface rounded-full font-label-md text-label-md hover:bg-surface-container transition-all">
+                            View Lookbook
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Recommended for You: RecoLayer Powered Carousel -->
+<section class="py-20 bg-surface">
+<div class="px-margin-desktop max-w-container-max mx-auto">
+<div class="flex justify-between items-end mb-10">
+<div class="space-y-2">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined fill" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-md text-label-md font-bold uppercase tracking-widest">Powered by RecoLayer</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Recommended for You</h2>
+</div>
+<div class="flex gap-2">
+<button class="p-3 border border-outline-variant rounded-full hover:bg-surface-container transition-colors" onclick="scrollCarousel(-1)">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="p-3 border border-outline-variant rounded-full hover:bg-surface-container transition-colors" onclick="scrollCarousel(1)">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="flex gap-gutter-desktop overflow-x-auto hide-scrollbar snap-x snap-mandatory pb-8" id="reco-carousel">
+<!-- Reco Item 1 -->
+<div class="min-w-[320px] snap-start group cursor-pointer">
+<div class="relative aspect-[4/5] rounded-xl overflow-hidden mb-4 bg-surface-container-high border border-outline-variant/30">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Minimalist matte black wireless headphones with aluminum accents on a soft blue background. Studio lighting, sharp focus on texture, high-end commercial photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQd1llEDR-2J4rq6pUVYikXqnatLa_5Og3BNbbFvGwve2DOBvyNWm5jwHuC5EzIEnTxzivuRiC6HRdULhicb_1R3pQqc50-gH7o_c2iDbUyh-CLdLh-8kGZ8pEIX6A0ilgNZrPPEql-Mbp7y9qFn0dKBp3x6JBGTVwLvB72U3UzlwgaZwPsRX-A8lkGP-aYEqAlSxNoIMQ3fO2rYl6kBg2od10vB1vhukBAoD6zVZvRgYzziWT4F-Wq3wRQyTqb5BmB8Pbh2CzUTtk"/>
+<div class="absolute top-4 left-4 bg-secondary text-on-secondary px-3 py-1 rounded-full font-label-md text-label-md">Best Match</div>
+</div>
+<h3 class="font-headline-md text-[18px] text-on-surface group-hover:text-primary transition-colors">Acoustic Pro Hub</h3>
+<p class="font-body-sm text-on-surface-variant">Noise-Cancelling Precision</p>
+<p class="font-label-md text-label-md font-bold mt-2">$299.00</p>
+</div>
+<!-- Reco Item 2 -->
+<div class="min-w-[320px] snap-start group cursor-pointer">
+<div class="relative aspect-[4/5] rounded-xl overflow-hidden mb-4 bg-surface-container-high border border-outline-variant/30">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A sleek, ultra-thin mechanical keyboard with low profile keys and customizable RGB backlighting. The lighting is a soft cyan. Shot from a side angle to emphasize its slim profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBM6z0_uEUyl0cRwlHXZkFq1-DeeNFVxyCRSYJUAkscQI8ZLKlfcDng3xrBIB2vhJKG5b7xX9BrqjjHVtwgW18Qzn4JWRVVKcIvzHwdYHdhs2MdrV--YUFHilwePaqYKbKgqM67xCjtWSmet7lOkXA_9yKyNU2He-aFYkr-oIYMpT5Jwoa3Coy_7S5sQKWmaGauDjtGZwaMFkQQ8s-UVkryeYty6_OEAwyiZLWjvBBP2YCrIxiIdK71fFLg_g3HwZNLCN6E4eQeDBC3"/>
+</div>
+<h3 class="font-headline-md text-[18px] text-on-surface group-hover:text-primary transition-colors">Linear Flow Keyboard</h3>
+<p class="font-body-sm text-on-surface-variant">Brushed Aluminum Base</p>
+<p class="font-label-md text-label-md font-bold mt-2">$185.00</p>
+</div>
+<!-- Reco Item 3 -->
+<div class="min-w-[320px] snap-start group cursor-pointer">
+<div class="relative aspect-[4/5] rounded-xl overflow-hidden mb-4 bg-surface-container-high border border-outline-variant/30">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="An ergonomic wireless mouse with a unique crystalline shell and silver scroll wheel. Placed on a minimalist wooden desk. Soft atmospheric lighting, tech luxury aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5sUK4Haryhbw8NGxjsAFoZIoHp9At19g-igbaBPPDtfWS98AW5glonfFL1HDAA5mqTm6t7YxThYrp0wBElPVhPLCVElcXRqfS3s8z_D5TK2jLYWIL9exns6ipWusuO6htpwJ8cr9_QWLYjIqni2G3iD7_T8DkhGbQo634L_UtG9BWH8__6jdHLXHjb8fFfXXpZgH8DJ8QF8iqSk4_dkf-jNqkqh044T5WVixuYQx1gdI5kubZVE5VyP_pHnUZpNBYWSGWHw7r-DyJ"/>
+<div class="absolute top-4 left-4 bg-primary text-on-primary px-3 py-1 rounded-full font-label-md text-label-md">Trending</div>
+</div>
+<h3 class="font-headline-md text-[18px] text-on-surface group-hover:text-primary transition-colors">Optic Glide X</h3>
+<p class="font-body-sm text-on-surface-variant">Dual-Sensor Tracking</p>
+<p class="font-label-md text-label-md font-bold mt-2">$129.00</p>
+</div>
+<!-- Reco Item 4 -->
+<div class="min-w-[320px] snap-start group cursor-pointer">
+<div class="relative aspect-[4/5] rounded-xl overflow-hidden mb-4 bg-surface-container-high border border-outline-variant/30">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A modular desktop charging station in slate gray with copper detailing. Features multiple wireless charging pads and USB-C ports. Clean, organized desk setup." src="https://lh3.googleusercontent.com/aida-public/AB6AXuATKWdTGqePzv7oCZqfbvcQQedBZvWhh4xU4BefNXfp86SEcFJW6JmkWUHyuKiU23p8NEQwXTzMs4nSdqWsUi5jljnhJuTvjW9OIkTYRkNXlN0vagLYDGWh_1OH24DZntS0YZShnoORWBWZErNWkqvXFUfEhmvTv512EoBmFwsp21lcWWLWnMywbr7ZvQM4nsnfAcBMiMYFQ9HLhtsdTiwi8S7iFeEzQstZPXyXCUjBKIn83ZTozeYZC5Fj5wh9DaTks8CBVMQFAwiG"/>
+</div>
+<h3 class="font-headline-md text-[18px] text-on-surface group-hover:text-primary transition-colors">Core Station Hub</h3>
+<p class="font-body-sm text-on-surface-variant">100W GaN Charging</p>
+<p class="font-label-md text-label-md font-bold mt-2">$145.00</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Product Grid: Featured Items -->
+<section class="py-20 bg-background border-t border-outline-variant/20">
+<div class="px-margin-desktop max-w-container-max mx-auto">
+<div class="flex flex-col items-center text-center mb-16 space-y-4">
+<h2 class="font-display-lg text-headline-lg text-on-surface">Curated Essentials</h2>
+<div class="w-20 h-1 bg-primary rounded-full"></div>
+<p class="font-body-md text-on-surface-variant max-w-xl">Our most sought-after tools for the professional workspace, hand-picked for durability and performance.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Product 1 -->
+<div class="product-card group relative bg-surface border border-outline-variant rounded-xl p-4 transition-all hover:shadow-xl hover:shadow-primary/5">
+<div class="relative aspect-square rounded-lg overflow-hidden bg-surface-container mb-6">
+<img class="w-full h-full object-cover" data-alt="Premium navy blue felt laptop sleeve with tan leather accents. Minimalist and professional. Studio lighting with soft shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9BZrGQx5MsXZnevZbUL9ilcYSZgdGl_vh-BbDfle-05vYTno96GUOZwUqK6yJrKTM_pkU3v9MsixYnaNFXElC97EEnEMHJqPE5TiDgiSb3dvt2i3d2pX1dwcSvEDwIGj1nWDL7cHxDERsWE5BXASgyT45NXX9keD1unyxiBVLpm1N2Ba2r-q3mNW2-Ys_aA55IQpD1uL1_x0D4pBLYpjVfKP_VAEGfDuw4sRb8sm0bo-kcr20a16BqFW6pggA0HAABOfd5FHaAcGq"/>
+<div class="hover-image absolute inset-0">
+<img class="w-full h-full object-cover" data-alt="Close up detail of the tan leather stitching and the premium texture of the navy felt laptop sleeve. Professional macro photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvz3wdo-tT_yxj3OdBIPdqAxddcGrbdHf_bZjTX1UXsGtDU0Fgv6kA2J5NvOjj1SrPthcuGiI7fuZ7v6oyGHuvE7zjAzpnjetBDFYPwCekgogAcR9GxqL3_HerXoqFnLSYiWaSCWNqoz7qCK9jL4rWysqPCnwcokpZXw1fcY_O6nffUUe1WOLARiD9i9MuWNrq-FZueHhvZBri8_LGbXH7zgkU_Zvek_P1J9f_Jt6zZkbonp5UOyQLJWv4BJRa8YddteLujAo0K0Ui"/>
+</div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-headline-md text-[20px] text-on-surface">Felt Armor Sleeve</h4>
+<p class="text-on-surface-variant font-body-sm">16" MacBook Pro Optimized</p>
+</div>
+<span class="font-label-md text-label-md font-bold text-primary">$89.00</span>
+</div>
+<button class="mt-6 w-full py-3 bg-on-surface text-background rounded-lg font-label-md text-label-md opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                            Add to Cart
+                        </button>
+</div>
+<!-- Product 2 -->
+<div class="product-card group relative bg-surface border border-outline-variant rounded-xl p-4 transition-all hover:shadow-xl hover:shadow-primary/5">
+<div class="relative aspect-square rounded-lg overflow-hidden bg-surface-container mb-6">
+<img class="w-full h-full object-cover" data-alt="Minimalist titanium smartwatch stand in charcoal gray. The watch is charging on a sleek circular magnetic pad. Clean tech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwkDZJ-GT15yidMtwZI3rf6JuD3Hg-CrvFRo2QNlNT9vS6Q1_RNHXaW-YTi_RMyQFelUIC1f55FsFdubyzbrPylPMquJ2Hl-6fIYtV9aYcLNyJLrcbewuJL8Arh-3it6Q-oyH7_beXL0ct0Bc3JILxOBtZ0PhE32b0NVM6nTBbfCTGzDbEZYZ2vrkeaFw7RCpLEublM743LIJuw9ARwdDTgpI41c7SnoHHWwfvPD35_JskwEJ7lrJnKDkGAJFVhORNiqo05O_XUOH4"/>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-headline-md text-[20px] text-on-surface">Ti-Base Dock</h4>
+<p class="text-on-surface-variant font-body-sm">Aviation Grade Titanium</p>
+</div>
+<span class="font-label-md text-label-md font-bold text-primary">$110.00</span>
+</div>
+<button class="mt-6 w-full py-3 bg-on-surface text-background rounded-lg font-label-md text-label-md opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                            Add to Cart
+                        </button>
+</div>
+<!-- Product 3 -->
+<div class="product-card group relative bg-surface border border-outline-variant rounded-xl p-4 transition-all hover:shadow-xl hover:shadow-primary/5">
+<div class="relative aspect-square rounded-lg overflow-hidden bg-surface-container mb-6">
+<img class="w-full h-full object-cover" data-alt="Professional grade XLR microphone with a sleek gunmetal finish and integrated pop filter. Suspended on a minimalist black boom arm. Modern creator studio vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWS1AokxFRxQL_JgjvCDO4JmhZZ5e7Bj5dpcnEhcU_fHCHWSx7mgtqc1tjqJ0TDcY5ckEvOYj3q9Ihn0ApOSYtw0DYt40msElA9IRl7WvEWJ_gMucDF95TVA-f1uO462GTVMahf9leFXdcUAZmEIIThqKSwtxmTn0It8ZWuEbgcML1BiTJI-Ero-zBsMPJkDHPGrcFrO9GMmYzwUPcl0NOGz1p9QPugnVS-pVedUMbdlYDkZH8BOKwdML_90a4bRosDLVIZfhae_d8"/>
+<div class="absolute top-2 right-2 bg-error text-on-error px-2 py-0.5 rounded text-[10px] font-bold uppercase">Limited</div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-headline-md text-[20px] text-on-surface">ProStream Condenser</h4>
+<p class="text-on-surface-variant font-body-sm">Ultra-Low Noise Floor</p>
+</div>
+<span class="font-label-md text-label-md font-bold text-primary">$450.00</span>
+</div>
+<button class="mt-6 w-full py-3 bg-on-surface text-background rounded-lg font-label-md text-label-md opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                            Add to Cart
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Dynamic Brand Section -->
+<section class="py-24 relative overflow-hidden bg-primary-container">
+
+<div class="relative z-10 px-margin-desktop max-w-container-max mx-auto text-center text-on-primary-container">
+<div class="max-w-3xl mx-auto space-y-8">
+<span class="material-symbols-outlined text-[64px] opacity-80">insights</span>
+<h2 class="font-display-lg text-display-lg">The intelligence behind the choice.</h2>
+<p class="font-body-lg text-body-lg text-primary-fixed/80">RecoLayer uses advanced neural matching to understand your unique technical needs. We don't just recommend products; we architect your ideal workflow.</p>
+<div class="flex flex-wrap justify-center gap-12 pt-8">
+<div class="text-center">
+<div class="text-headline-lg font-bold">99.8%</div>
+<div class="text-label-md uppercase tracking-widest opacity-60">Match Accuracy</div>
+</div>
+<div class="text-center">
+<div class="text-headline-lg font-bold">2.4M</div>
+<div class="text-label-md uppercase tracking-widest opacity-60">Users Served</div>
+</div>
+<div class="text-center">
+<div class="text-headline-lg font-bold">12ms</div>
+<div class="text-label-md uppercase tracking-widest opacity-60">Latency</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest border-t border-outline-variant">
+<div class="w-full py-16 px-margin-desktop max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+<div class="col-span-1 md:col-span-1 space-y-4">
+<div class="flex items-center gap-2">
+<img alt="RecoLayer Logo" class="h-6 w-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAW0BgO8BVzAyxGZgkkQ80-vgppmfd16pKptFF3C27JJhLlU_ZCqNGhkAciRECsXXh8JQU5fE-L8Uee45iGVaQUgPREF6aIILb8cU_BdaNTxERSs9UuRxCSnJSDXNl_hcUzZEtTSgtltIbBY-P16-TPkGGJPLBoVbCFQPDHmvuzYQ2xpx4ml-HN0voHRtot-GsQq4QDQ5iPw4R5nwFRDcRJexjb9AZzIRxIIVwchdN7GuGBKGTT4L9t5pelShbDt-6_ILpKkgIHeaCa"/>
+<span class="text-label-md font-headline-md font-bold text-on-surface">RecoLayer</span>
+</div>
+<p class="text-on-surface-variant text-body-sm">Redefining the digital shopping experience through hyper-personalized machine learning layers.</p>
+</div>
+<div>
+<h5 class="font-label-md text-on-surface mb-6 uppercase tracking-wider">Shop</h5>
+<ul class="space-y-4 text-on-surface-variant font-body-sm">
+<li><a class="hover:text-primary transition-colors" href="#">New Releases</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Bestsellers</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Accessories</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Sale</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-md text-on-surface mb-6 uppercase tracking-wider">Company</h5>
+<ul class="space-y-4 text-on-surface-variant font-body-sm">
+<li><a class="hover:text-primary transition-colors" href="#">Our Story</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Careers</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Sustainability</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Press</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-md text-on-surface mb-6 uppercase tracking-wider">Newsletter</h5>
+<p class="text-on-surface-variant text-body-sm mb-4">Insights into the future of tech.</p>
+<div class="flex gap-2">
+<input class="bg-surface rounded-full border-outline-variant border px-4 py-2 text-body-sm w-full focus:ring-1 focus:ring-primary focus:border-primary outline-none" placeholder="Email address" type="email"/>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-full material-symbols-outlined">arrow_forward</button>
+</div>
+</div>
+</div>
+<div class="pt-8 border-t border-outline-variant/30 flex flex-col md:flex-row justify-between items-center gap-4">
+<span class="font-body-sm text-body-sm text-on-surface-variant">© 2024 RecoLayer Platform. All rights reserved.</span>
+<div class="flex gap-8">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Cookie Settings</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Contact Us</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        function scrollCarousel(direction) {
+            const carousel = document.getElementById('reco-carousel');
+            const scrollAmount = 350;
+            carousel.scrollBy({
+                left: direction * scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+
+        // Micro-interaction for product cards
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('mousedown', () => {
+                card.style.transform = 'scale(0.98)';
+            });
+            card.addEventListener('mouseup', () => {
+                card.style.transform = 'scale(1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body></html>

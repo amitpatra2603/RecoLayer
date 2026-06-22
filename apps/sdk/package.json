@@ -1,0 +1,27 @@
+{
+  "name": "@recolayer/sdk",
+  "version": "0.1.0",
+  "description": "RecoLayer JavaScript SDK for event tracking and recommendations",
+  "main": "dist/index.cjs",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts --clean",
+    "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
+    "lint": "eslint src --ext ts",
+    "typecheck": "tsc --noEmit",
+    "test": "jest"
+  },
+  "keywords": ["recommendation", "ecommerce", "personalization", "recolayer"],
+  "license": "MIT",
+  "devDependencies": {
+    "tsup": "^8.1.0"
+  }
+}

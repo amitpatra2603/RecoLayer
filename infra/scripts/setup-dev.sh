@@ -31,8 +31,18 @@ echo "✅ PostgreSQL ready"
 
 # Wait for Neo4j to be ready
 echo "⏳ Waiting for Neo4j (this takes ~30s)..."
-sleep 30
+until curl -sf http://localhost:7474 > /dev/null 2>&1; do
+  sleep 5
+done
 echo "✅ Neo4j ready"
+
+# Run PostgreSQL migrations
+echo "🗄️  Running PostgreSQL migrations..."
+cd apps/api && pnpm migration:run && cd ../..
+echo "✅ PostgreSQL schema applied"
+
+# Neo4j constraints/indexes are applied automatically by Neo4jService.onModuleInit()
+# when the API starts. Nothing to run here.
 
 echo ""
 echo "✅ Setup complete!"

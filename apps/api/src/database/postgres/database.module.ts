@@ -16,7 +16,9 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
         password: config.get('postgres.password'),
         entities: [__dirname + '/../../**/*.entity{.ts,.js}'],
         migrations: [__dirname + '/migrations/*{.ts,.js}'],
-        synchronize: config.get('nodeEnv') === 'development',
+        // Never synchronize in any environment — always use migrations
+        synchronize: false,
+        migrationsRun: true,
         logging: config.get('nodeEnv') === 'development',
         ssl: config.get('nodeEnv') === 'production' ? { rejectUnauthorized: false } : false,
       }),

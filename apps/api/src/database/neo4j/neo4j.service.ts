@@ -19,8 +19,50 @@ export class Neo4jService implements OnModuleInit, OnModuleDestroy {
     try {
       await this.driver.verifyConnectivity();
       this.logger.log('Neo4j connected successfully');
+      await this.applySchema();
     } catch (error) {
       this.logger.warn(`Neo4j connection failed: ${(error as Error).message}`);
+    }
+  }
+
+  private async applySchema(): Promise<void> {
+    // Uniqueness constraints (also create an implicit index)
+    const constraints = [
+      // Each Tenant node id is globally unique
+      `CREATE CONSTRAINT tenant_id_unique IF NOT EXISTS
+       FOR (t:Tenant) REQUIRE t.id IS UNIQUE`,
+
+      // User id is unique within the graph (tenantId scoping is enforced in Cypher MERGE)
+      `CREATE CONSTRAINT user_id_unique IF NOT EXISTS
+       FOR (u:User) REQUIRE u.id IS UNIQUE`,
+
+      // Product id is unique within the graph
+      `CREATE CONSTRAINT product_id_unique IF NOT EXISTS
+       FOR (p:Product) REQUIRE p.id IS UNIQUE`,
+    ];
+
+    // Range indexes for fast tenant-scoped lookups
+    const indexes = [
+      `CREATE INDEX user_tenantId_idx IF NOT EXISTS
+       FOR (u:User) ON (u.tenantId)`,
+
+      `CREATE INDEX product_tenantId_idx IF NOT EXISTS
+       FOR (p:Product) ON (p.tenantId)`,
+
+      `CREATE INDEX product_category_idx IF NOT EXISTS
+       FOR (p:Product) ON (p.categoryId)`,
+    ];
+
+    const session = this.getSession();
+    try {
+      for (const stmt of [...constraints, ...indexes]) {
+        await session.run(stmt);
+      }
+      this.logger.log('Neo4j schema applied (constraints + indexes)');
+    } catch (error) {
+      this.logger.warn(`Neo4j schema setup warning: ${(error as Error).message}`);
+    } finally {
+      await session.close();
     }
   }
 
@@ -44,7 +86,7 @@ export class Neo4jService implements OnModuleInit, OnModuleDestroy {
   async write(cypher: string, params: Record<string, unknown> = {}): Promise<QueryResult> {
     const session = this.getSession();
     try {
-      return await session.writeTransaction((tx) => tx.run(cypher, params));
+      return await session.executeWrite((tx) => tx.run(cypher, params));
     } finally {
       await session.close();
     }
@@ -53,7 +95,7 @@ export class Neo4jService implements OnModuleInit, OnModuleDestroy {
   async read(cypher: string, params: Record<string, unknown> = {}): Promise<QueryResult> {
     const session = this.getSession();
     try {
-      return await session.readTransaction((tx) => tx.run(cypher, params));
+      return await session.executeRead((tx) => tx.run(cypher, params));
     } finally {
       await session.close();
     }

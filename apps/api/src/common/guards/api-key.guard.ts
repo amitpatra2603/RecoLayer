@@ -16,9 +16,7 @@ export class ApiKeyGuard implements CanActivate {
     const key = await this.tenantService.validateApiKey(apiKey);
     if (!key) throw new UnauthorizedException('Invalid API key');
 
-    // Attach tenantId to request body and request object for downstream use
     (request as Request & { tenantId: string }).tenantId = key.tenantId;
-    request.body = { ...request.body, tenantId: key.tenantId };
 
     return true;
   }

@@ -3,6 +3,7 @@ import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
 
 import { UserService } from '../user/user.service';
+import { TenantService } from '../tenant/tenant.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
 
@@ -10,6 +11,7 @@ import { LoginDto } from './dto/login.dto';
 export class AuthService {
   constructor(
     private readonly userService: UserService,
+    private readonly tenantService: TenantService,
     private readonly jwtService: JwtService,
   ) {}
 
@@ -17,10 +19,13 @@ export class AuthService {
     const existing = await this.userService.findByEmail(dto.email);
     if (existing) throw new ConflictException('Email already in use');
 
+    const tenant = await this.tenantService.create({ name: dto.tenantName });
     const passwordHash = await bcrypt.hash(dto.password, 12);
     const user = await this.userService.create({
-      ...dto,
+      name: dto.name,
+      email: dto.email,
       password: passwordHash,
+      tenantId: tenant.id,
     });
 
     return this.signTokens(user.id, user.email, user.tenantId);

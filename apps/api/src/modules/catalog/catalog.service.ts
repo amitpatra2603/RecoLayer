@@ -50,7 +50,8 @@ export class CatalogService {
   }
 
   async update(id: string, tenantId: string, dto: Partial<CreateProductDto>): Promise<Product> {
-    await this.productRepo.update({ id, tenantId }, dto);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    await this.productRepo.update({ id, tenantId }, dto as any);
     return this.findById(id, tenantId);
   }
 

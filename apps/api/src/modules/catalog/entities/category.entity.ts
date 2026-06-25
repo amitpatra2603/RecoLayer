@@ -3,17 +3,12 @@ import {
   PrimaryGeneratedColumn,
   Column,
   CreateDateColumn,
-  Index,
 } from 'typeorm';
 
 @Entity('categories')
 export class Category {
   @PrimaryGeneratedColumn('uuid')
   id: string;
-
-  @Index()
-  @Column()
-  tenantId: string;
 
   @Column()
   name: string;

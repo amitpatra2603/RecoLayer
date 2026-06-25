@@ -1,47 +1,43 @@
 import { Injectable } from '@nestjs/common';
-import { InjectDataSource } from '@nestjs/typeorm';
 import { DataSource } from 'typeorm';
 
 @Injectable()
 export class AnalyticsService {
-  constructor(@InjectDataSource() private readonly dataSource: DataSource) {}
-
-  async getOverview(tenantId: string, days = 30) {
+  async getOverview(ds: DataSource, days = 30) {
     const since = new Date();
     since.setDate(since.getDate() - days);
 
     const [eventStats, topProducts] = await Promise.all([
-      this.dataSource.query(
+      ds.query(
         `SELECT type, count(*) as count
          FROM events
-         WHERE "tenantId" = $1 AND "createdAt" >= $2
+         WHERE "createdAt" >= $1
          GROUP BY type ORDER BY count DESC`,
-        [tenantId, since],
+        [since],
       ),
-      this.dataSource.query(
+      ds.query(
         `SELECT "productId", count(*) as views
          FROM events
-         WHERE "tenantId" = $1 AND type = 'PRODUCT_VIEW' AND "createdAt" >= $2
+         WHERE type = 'PRODUCT_VIEW' AND "createdAt" >= $1
            AND "productId" IS NOT NULL
          GROUP BY "productId" ORDER BY views DESC LIMIT 10`,
-        [tenantId, since],
+        [since],
       ),
     ]);
 
     return { eventStats, topProducts, period: { days, since } };
   }
 
-  async getRecommendationMetrics(tenantId: string, days = 30) {
+  async getRecommendationMetrics(ds: DataSource, days = 30) {
     const since = new Date();
     since.setDate(since.getDate() - days);
 
-    const clicks = await this.dataSource.query(
-      `SELECT count(*) as recommendationClicks
+    const clicks = await ds.query(
+      `SELECT count(*) as "recommendationClicks"
        FROM events
-       WHERE "tenantId" = $1 AND type = 'CLICK'
-         AND "createdAt" >= $2
+       WHERE type = 'CLICK' AND "createdAt" >= $1
          AND metadata->>'source' = 'recommendation'`,
-      [tenantId, since],
+      [since],
     );
 
     return { clicks: clicks[0], period: { days } };

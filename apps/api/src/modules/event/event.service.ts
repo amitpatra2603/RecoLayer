@@ -1,12 +1,10 @@
 import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { DataSource } from 'typeorm';
 
 import { Event, EventType } from './entities/event.entity';
 import { TrackEventDto } from './dto/track-event.dto';
 import { Neo4jService } from '../../database/neo4j/neo4j.service';
 
-// Interaction weights used for recommendation scoring
 const EVENT_WEIGHTS: Record<EventType, number> = {
   [EventType.PURCHASE]: 10,
   [EventType.ADD_TO_CART]: 6,
@@ -20,20 +18,25 @@ const EVENT_WEIGHTS: Record<EventType, number> = {
 
 @Injectable()
 export class EventService {
-  constructor(
-    @InjectRepository(Event) private readonly eventRepo: Repository<Event>,
-    private readonly neo4j: Neo4jService,
-  ) {}
+  constructor(private readonly neo4j: Neo4jService) {}
 
-  async track(tenantId: string, dto: TrackEventDto): Promise<Event> {
-    const event = this.eventRepo.create({ ...dto, tenantId });
-    const saved = await this.eventRepo.save(event);
+  async track(ds: DataSource, tenantId: string, dto: TrackEventDto): Promise<Event> {
+    const event = ds.getRepository(Event).create(dto);
+    const saved = await ds.getRepository(Event).save(event);
 
     if (dto.productId) {
       await this.syncToGraph(tenantId, dto);
     }
 
     return saved;
+  }
+
+  async getRecentUserEvents(ds: DataSource, userId: string, limit = 20): Promise<Event[]> {
+    return ds.getRepository(Event).find({
+      where: { userId },
+      order: { createdAt: 'DESC' },
+      take: limit,
+    });
   }
 
   private async syncToGraph(tenantId: string, dto: TrackEventDto): Promise<void> {
@@ -62,13 +65,5 @@ export class EventService {
       [EventType.CLICK]: 'CLICKED',
     };
     return map[type] ?? null;
-  }
-
-  async getRecentUserEvents(tenantId: string, userId: string, limit = 20): Promise<Event[]> {
-    return this.eventRepo.find({
-      where: { tenantId, userId },
-      order: { createdAt: 'DESC' },
-      take: limit,
-    });
   }
 }

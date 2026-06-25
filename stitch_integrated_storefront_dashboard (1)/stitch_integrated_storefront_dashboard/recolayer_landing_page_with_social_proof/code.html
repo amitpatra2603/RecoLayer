@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RecoLayer | Plug Intelligence into your Ecommerce</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid #E2E8F0;
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at 50% 50%, #e2dfff 0%, #f7f9fb 100%);
+        }
+        .bento-item {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .bento-item:hover {
+            transform: translateY(-4px);
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#f7f9fb",
+                    "inverse-primary": "#c3c0ff",
+                    "on-tertiary-fixed-variant": "#3f465c",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-error": "#ffffff",
+                    "surface": "#f7f9fb",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-container": "#dad7ff",
+                    "tertiary-fixed-dim": "#bec6e0",
+                    "on-secondary-fixed": "#002113",
+                    "on-primary": "#ffffff",
+                    "surface-container-low": "#f2f4f6",
+                    "outline-variant": "#c7c4d8",
+                    "tertiary-fixed": "#dae2fd",
+                    "surface-variant": "#e0e3e5",
+                    "secondary": "#006c49",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-primary-fixed": "#0f0069",
+                    "surface-container-high": "#e6e8ea",
+                    "outline": "#777587",
+                    "on-surface": "#191c1e",
+                    "secondary-container": "#6cf8bb",
+                    "error-container": "#ffdad6",
+                    "surface-tint": "#4d44e3",
+                    "background": "#f7f9fb",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-tertiary-container": "#d4dbf5",
+                    "on-secondary-fixed-variant": "#005236",
+                    "primary": "#3525cd",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#eceef0",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "inverse-surface": "#2d3133",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#191c1e",
+                    "on-secondary-container": "#00714d",
+                    "surface-dim": "#d8dadc",
+                    "primary-container": "#4f46e5",
+                    "on-surface-variant": "#464555",
+                    "on-error-container": "#93000a",
+                    "tertiary-container": "#586076",
+                    "primary-fixed": "#e2dfff",
+                    "on-tertiary-fixed": "#131b2e",
+                    "error": "#ba1a1a",
+                    "tertiary": "#41485e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-desktop": "40px",
+                    "gutter-mobile": "16px",
+                    "container-max": "1440px",
+                    "unit": "4px",
+                    "margin-mobile": "20px",
+                    "gutter-desktop": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Geist"],
+                    "label-md": ["Geist"],
+                    "headline-lg-mobile": ["Geist"],
+                    "body-lg": ["Inter"],
+                    "code-sm": ["Geist"],
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Geist"],
+                    "display-lg": ["Geist"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "code-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-surface font-body-md text-on-surface selection:bg-primary-container selection:text-white">
+<!-- Top Navigation Bar -->
+<nav class="bg-surface/80 backdrop-blur-md fixed top-0 w-full z-50 border-b border-outline-variant shadow-sm">
+<div class="flex items-center justify-between px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-3">
+<img alt="RecoLayer Logo" class="h-10 w-10 object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLuXdI-CZboUHHvYxiWFORedLp6-I4cMw51hZdTkbutshvrgo-wf-TyoTkjdlYkgT3LWO0Jr-zEk3cDRIy4Rf6ZO9BZiJ9VivCekYMgJHZzti8LJvRKcPeHNypTuWXuXfaB_r52jdwOVFFut-aUN5Hfl1TKhlYPffZXpEbZRylOzm7dwtnTnTac6UU7LnnB-FA9D83ZI6n7ZkSPcgK7KkSjbzrb0PKIE1T0GBZ9ZBw5J2e6lFhXJSVlGbHOD"/>
+<span class="font-headline-md text-headline-md font-bold text-primary">RecoLayer</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#features">Features</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#pricing">Pricing</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#about">About</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#contact">Contact</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-low px-4 py-2 transition-colors duration-200">Login</button>
+<button class="bg-primary hover:bg-primary-container text-white px-6 py-2 rounded-lg font-label-md text-label-md transition-all duration-200 shadow-sm hover:shadow-md">Get Started</button>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="hero-gradient pt-40 pb-24 md:pt-56 md:pb-40 relative overflow-hidden">
+<div class="max-w-container-max mx-auto px-margin-desktop flex flex-col items-center text-center relative z-10">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-label-md text-label-md mb-8">
+<span class="material-symbols-outlined text-sm" style="font-size: 16px;">bolt</span>
+<span>Powered by Advanced Explainable AI</span>
+</div>
+<h1 class="font-display-lg text-display-lg max-w-4xl leading-tight mb-6">
+                Plug intelligence into your <span class="text-primary italic">ecommerce</span>.
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-12">
+                Deliver personalized recommendations, smart upsells, and behavior-driven insights at scale. Turn raw user events into higher conversion rates with zero effort.
+            </p>
+<div class="flex flex-col sm:flex-row items-center gap-4">
+<button class="bg-primary hover:bg-primary-container text-white px-8 py-4 rounded-xl font-headline-md text-headline-md transition-all shadow-lg hover:scale-105">Get Started</button>
+<button class="bg-white border border-outline-variant hover:bg-surface-container-low text-on-surface px-8 py-4 rounded-xl font-headline-md text-headline-md transition-all flex items-center gap-2">
+<span class="material-symbols-outlined">play_circle</span>
+                    Watch Demo
+                </button>
+</div>
+</div>
+<!-- Abstract Decoration -->
+<div class="absolute -bottom-24 left-1/2 -translate-x-1/2 w-[120%] h-96 opacity-20 bg-primary blur-[120px] rounded-full"></div>
+</header><section class="py-12 bg-surface-container-low border-b border-outline-variant">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="flex flex-col items-center gap-8">
+<p class="text-on-surface-variant font-label-md uppercase tracking-wider text-xs">Trusted by Innovative Brands</p>
+<div class="flex flex-wrap justify-center items-center gap-12 md:gap-24 opacity-50 grayscale hover:grayscale-0 transition-all duration-200">
+<div class="flex items-center gap-2">
+<img alt="Aura Collective" class="h-8 w-8 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn_WcM-Y1KOZkgGQ8lxBt-P0hG37hTWntiw3eHkQQGwYxkVdG1j0S6h4lt9qIyR83aO_2wiOFTeG60Fd6PYk8rdlhqltfA0h_VOmIu5yWkwpfeSqewWuCLl1mOSU_SzDTjARbnj7djucTwQUjNxJWHAYsvH3qiMkSkwUeE3jFkHGumlT8cs4LyAYAat3QywMD3HKO0hSLJc74eciPpY-ELZgLFe6moOodbjdnWmufMBMVj6jDNbb5j-OFXKulRkGcFe21euCUspuok"/>
+<span class="font-headline-sm text-sm font-bold">Aura Collective</span>
+</div>
+<div class="flex items-center gap-2">
+<img alt="EcoHaven" class="h-8 w-8 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMcn1e3uZh3vpyH2--0nhtajRBJPn2bRaPxFxV80tNBIpWr9-M5u1BSa4NFkWYn7CxAWsuyFhDYTxYMJ4BNCgmJrWb1XSK_ct4CHBSwAb_DDABS1Z7Z-2NQ8bqQif_vBzlwvFhtN3fFAz8DEMwofRLrbZPIc4GGXl-PH-KYJJxc7ndVf3XMNZLehImrMVBx_GQAbVAkQadVEyO5kE7QDZGUjDALQ8cHOymdXieAwGo8AS9Hg94Z8C8KpPPtRHt3loOLhF8cBYsjHUJ"/>
+<span class="font-headline-sm text-sm font-bold">EcoHaven</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-lg">bolt</span>
+</div>
+<span class="font-headline-sm text-sm font-bold">VoltSync</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-sm text-center">Join 500+ merchants boosting their sales with intelligent recommendations.</p>
+</div>
+</div>
+</section>
+<!-- Features Grid (Bento Style) -->
+<section class="py-24 bg-surface" id="features">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg mb-4">Powerful Features for Growth</h2>
+<p class="text-on-surface-variant font-body-md max-w-xl mx-auto">Scale your operations with automated product discovery and deep-learning insights.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-desktop">
+<!-- Feature 1 -->
+<div class="md:col-span-8 glass-card rounded-2xl p-8 bento-item flex flex-col justify-between min-h-[320px]">
+<div>
+<div class="w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined">person_search</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Personalized Recommendations</h3>
+<p class="text-on-surface-variant font-body-md max-w-lg">Advanced collaborative filtering and content-based algorithms that understand exactly what your customers want before they do.</p>
+</div>
+<div class="mt-8 grid grid-cols-3 gap-4 border-t border-outline-variant pt-6">
+<div class="text-center"><p class="text-primary font-bold text-headline-md">+24%</p><p class="text-xs text-on-surface-variant">CTR Boost</p></div>
+<div class="text-center border-x border-outline-variant"><p class="text-secondary font-bold text-headline-md">0.2s</p><p class="text-xs text-on-surface-variant">Latency</p></div>
+<div class="text-center"><p class="text-primary font-bold text-headline-md">Real-time</p><p class="text-xs text-on-surface-variant">Processing</p></div>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="md:col-span-4 bg-primary text-white rounded-2xl p-8 bento-item flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 bg-white/20 text-white rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Cross-Sell &amp; Upsell</h3>
+<p class="text-on-primary-container font-body-md">Intelligently bundle products and suggest premium alternatives directly in the cart flow.</p>
+</div>
+<div class="mt-4 opacity-50 italic text-sm">"Boost average order value by 18% instantly."</div>
+</div>
+<!-- Feature 3 -->
+<div class="md:col-span-4 glass-card rounded-2xl p-8 bento-item">
+<div class="w-12 h-12 bg-secondary/10 text-secondary rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined">widgets</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Smart Widgets</h3>
+<p class="text-on-surface-variant font-body-md">Low-code embeddable UI components that adapt to your brand's look and feel effortlessly.</p>
+</div>
+<!-- Feature 4 -->
+<div class="md:col-span-8 glass-card rounded-2xl p-8 bento-item flex flex-col md:flex-row gap-8 items-center overflow-hidden">
+<div class="flex-1">
+<div class="w-12 h-12 bg-tertiary/10 text-tertiary rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Explainable AI</h3>
+<p class="text-on-surface-variant font-body-md">No more "black box" models. Understand exactly why a product was recommended with transparent logic reporting.</p>
+</div>
+<div class="flex-1 w-full bg-surface-container-low p-4 rounded-xl border border-outline-variant font-code-sm text-on-surface-variant">
+<div class="flex gap-2 mb-2"><div class="w-3 h-3 rounded-full bg-error/40"></div><div class="w-3 h-3 rounded-full bg-secondary/40"></div></div>
+<code class="block py-2">
+                            {<br/>
+                              "reason": "bought_together",<br/>
+                              "affinity": 0.94,<br/>
+                              "segment": "tech_enthusiast"<br/>
+                            }
+                        </code>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-24 bg-surface-container-low border-y border-outline-variant overflow-hidden" id="about">
+<div class="max-w-container-max mx-auto px-margin-desktop grid md:grid-cols-2 gap-16 items-center">
+<div class="relative">
+<div class="absolute -top-12 -left-12 w-64 h-64 bg-secondary/10 rounded-full blur-3xl"></div>
+<div class="relative z-10 glass-card p-12 rounded-3xl shadow-xl">
+<h2 class="font-headline-lg text-headline-lg mb-8 text-primary">From Raw Data to Actionable Insights</h2>
+<div class="space-y-6 text-on-surface font-body-md leading-relaxed">
+<p>
+                            At RecoLayer, we believe that 'Amazon-level' personalized shopping experiences shouldn't be reserved for the giants of retail. Every merchant, regardless of size, deserves access to the transformative power of predictive analytics.
+                        </p>
+<p>
+                            We solve the most critical problem in modern ecommerce: the data chasm. You have the raw event data—clicks, views, purchases—but turning that into a seamless customer journey is a technical hurdle most teams can't clear alone.
+                        </p>
+<div class="flex items-center gap-4 py-4 border-t border-outline-variant">
+<div class="flex -space-x-2">
+<div class="w-10 h-10 rounded-full bg-primary border-2 border-white"></div>
+<div class="w-10 h-10 rounded-full bg-secondary border-2 border-white"></div>
+<div class="w-10 h-10 rounded-full bg-tertiary border-2 border-white"></div>
+</div>
+<span class="text-sm font-label-md text-on-surface-variant">Trusted by 500+ global brands.</span>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-8">
+<div class="flex gap-4">
+<div class="shrink-0 w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary">analytics</span>
+</div>
+<div>
+<h4 class="font-label-md text-headline-md mb-2">Unified Data Ingestion</h4>
+<p class="text-on-surface-variant">Connect your Shopify, Adobe, or custom backend in minutes with our robust SDKs.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="shrink-0 w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary">bolt</span>
+</div>
+<div>
+<h4 class="font-label-md text-headline-md mb-2">Low-Latency Serving</h4>
+<p class="text-on-surface-variant">Our edge-delivery network ensures recommendations are served in under 200ms globally.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="shrink-0 w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+</div>
+<div>
+<h4 class="font-label-md text-headline-md mb-2">Privacy First</h4>
+<p class="text-on-surface-variant">GDPR and CCPA compliant by design. We focus on behavior, not personal identity.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing Section -->
+<section class="py-24 bg-surface" id="pricing">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg mb-4">Transparent Pricing for Every Scale</h2>
+<p class="text-on-surface-variant font-body-md">No hidden fees. Scale as your volume grows.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-desktop">
+<!-- Starter -->
+<div class="bg-white border border-outline-variant p-8 rounded-2xl flex flex-col">
+<div class="mb-8">
+<p class="font-label-md text-on-surface-variant mb-2">Starter</p>
+<h3 class="font-display-lg text-4xl mb-2">$0<span class="text-lg text-on-surface-variant font-normal">/mo</span></h3>
+<p class="text-sm text-on-surface-variant italic">Up to 100k monthly events</p>
+</div>
+<ul class="space-y-4 mb-8 flex-1">
+<li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-secondary text-base">check_circle</span> Basic Product Discovery</li>
+<li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-secondary text-base">check_circle</span> Web Widget Integration</li>
+<li class="flex items-center gap-3 text-sm text-on-surface-variant/50"><span class="material-symbols-outlined text-base">remove_circle</span> Priority Support</li>
+<li class="flex items-center gap-3 text-sm text-on-surface-variant/50"><span class="material-symbols-outlined text-base">remove_circle</span> Custom ML Training</li>
+</ul>
+<button class="w-full py-3 rounded-lg border border-primary text-primary font-label-md hover:bg-primary/5 transition-colors">Start Free</button>
+</div>
+<!-- Growth -->
+<div class="bg-white border-2 border-primary p-8 rounded-2xl flex flex-col relative scale-105 shadow-2xl z-10">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-white px-4 py-1 rounded-full text-xs font-bold tracking-wider">MOST POPULAR</div>
+<div class="mb-8">
+<p class="font-label-md text-primary mb-2">Growth</p>
+<h3 class="font-display-lg text-4xl mb-2">$199<span class="text-lg text-on-surface-variant font-normal">/mo</span></h3>
+<p class="text-sm text-on-surface-variant italic">Up to 1M monthly events</p>
+</div>
+<ul class="space-y-4 mb-8 flex-1">
+<li class="flex items-center gap-3 text-sm font-semibold"><span class="material-symbols-outlined text-secondary text-base">check_circle</span> Advanced Cross-Sell &amp; Upsell</li>
+<li class="flex items-center gap-3 text-sm font-semibold"><span class="material-symbols-outlined text-secondary text-base">check_circle</span> Full Explainable AI Logic</li>
+<li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-secondary text-base">check_circle</span> Real-time Performance Dashboard</li>
+<li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-secondary text-base">check_circle</span> API &amp; SDK Access</li>
+</ul>
+<button class="w-full py-3 rounded-lg bg-primary text-white font-label-md hover:bg-primary-container transition-colors shadow-md shadow-primary/20">Get Started</button>
+</div>
+<!-- Enterprise -->
+<div class="bg-white border border-outline-variant p-8 rounded-2xl flex flex-col">
+<div class="mb-8">
+<p class="font-label-md text-on-surface-variant mb-2">Enterprise</p>
+<h3 class="font-display-lg text-4xl mb-2">Custom</h3>
+<p class="text-sm text-on-surface-variant italic">Unlimited events</p>
+</div>
+<ul class="space-y-4 mb-8 flex-1">
+<li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-secondary text-base">check_circle</span> Custom Model Development</li>
+<li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-secondary text-base">check_circle</span> Dedicated Account Manager</li>
+<li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-secondary text-base">check_circle</span> 99.9% Uptime SLA</li>
+<li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-secondary text-base">check_circle</span> On-premise Deployment</li>
+</ul>
+<button class="w-full py-3 rounded-lg border border-on-surface text-on-surface font-label-md hover:bg-surface-container-low transition-colors">Contact Sales</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-24 bg-inverse-surface text-inverse-on-surface" id="contact">
+<div class="max-w-container-max mx-auto px-margin-desktop grid md:grid-cols-2 gap-16 items-center">
+<div>
+<h2 class="font-display-lg text-display-lg mb-6 text-white">Ready to boost your conversion?</h2>
+<p class="text-surface-variant text-body-lg mb-8">Our solution architects are ready to help you map out your recommendation strategy. Let's talk about your goals.</p>
+<div class="space-y-6">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary-fixed">mail</span>
+<span>hello@recolayer.com</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary-fixed">location_on</span>
+<span>San Francisco, CA &amp; Global Remote</span>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-2xl p-8 shadow-2xl">
+<form class="space-y-4">
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1">
+<label class="text-xs font-label-md text-on-surface-variant uppercase tracking-wider">Full Name</label>
+<input class="w-full px-4 py-3 rounded-lg border border-outline bg-surface-bright text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="John Doe" type="text"/>
+</div>
+<div class="space-y-1">
+<label class="text-xs font-label-md text-on-surface-variant uppercase tracking-wider">Work Email</label>
+<input class="w-full px-4 py-3 rounded-lg border border-outline bg-surface-bright text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="john@company.com" type="email"/>
+</div>
+</div>
+<div class="space-y-1">
+<label class="text-xs font-label-md text-on-surface-variant uppercase tracking-wider">How can we help?</label>
+<select class="w-full px-4 py-3 rounded-lg border border-outline bg-surface-bright text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+<option>Request a Demo</option>
+<option>Technical Inquiry</option>
+<option>Partnership</option>
+</select>
+</div>
+<div class="space-y-1">
+<label class="text-xs font-label-md text-on-surface-variant uppercase tracking-wider">Message</label>
+<textarea class="w-full px-4 py-3 rounded-lg border border-outline bg-surface-bright text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="Tell us about your project..." rows="4"></textarea>
+</div>
+<button class="w-full py-4 rounded-xl bg-primary text-white font-headline-md hover:bg-primary-container transition-all shadow-lg">Send Message</button>
+</form>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-highest py-12 border-t border-outline-variant">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="flex flex-col md:flex-row justify-between items-center gap-gutter-desktop mb-12">
+<div class="flex items-center gap-3">
+<img alt="RecoLayer Logo Footer" class="h-8 w-8 object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLuXdI-CZboUHHvYxiWFORedLp6-I4cMw51hZdTkbutshvrgo-wf-TyoTkjdlYkgT3LWO0Jr-zEk3cDRIy4Rf6ZO9BZiJ9VivCekYMgJHZzti8LJvRKcPeHNypTuWXuXfaB_r52jdwOVFFut-aUN5Hfl1TKhlYPffZXpEbZRylOzm7dwtnTnTac6UU7LnnB-FA9D83ZI6n7ZkSPcgK7KkSjbzrb0PKIE1T0GBZ9ZBw5J2e6lFhXJSVlGbHOD"/>
+<span class="font-headline-sm text-headline-sm font-bold text-primary">RecoLayer</span>
+</div>
+<div class="flex gap-8">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Cookie Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Security</a>
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-outline-variant/30 opacity-80">
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2024 RecoLayer Inc. All rights reserved.</p>
+<div class="flex gap-4 mt-4 md:mt-0">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">language</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">share</span>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Smooth reveal on scroll interaction
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100');
+                    entry.target.classList.remove('opacity-0', 'translate-y-8');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section > div').forEach(el => {
+            el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-8');
+            observer.observe(el);
+        });
+    </script>
+</body></html>

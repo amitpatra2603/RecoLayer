@@ -6,22 +6,16 @@ import {
   UpdateDateColumn,
   ManyToOne,
   JoinColumn,
-  Index,
 } from 'typeorm';
 
 import { Category } from './category.entity';
 
 @Entity('products')
-@Index(['tenantId', 'externalId'], { unique: true })
 export class Product {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @Index()
-  @Column()
-  tenantId: string;
-
-  @Column({ nullable: true })
+  @Column({ nullable: true, unique: true })
   externalId: string;
 
   @Column()

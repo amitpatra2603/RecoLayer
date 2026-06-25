@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>How It Works - RecEngine AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .code-container {
+            background-color: #1e293b;
+            color: #e2e8f0;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            overflow-x: auto;
+        }
+        .step-connector {
+            position: absolute;
+            left: 24px;
+            top: 40px;
+            bottom: -20px;
+            width: 2px;
+            background: repeating-linear-gradient(to bottom, #e2e8ff 0%, #e2e8ff 50%, transparent 50%, transparent 100%);
+            background-size: 2px 10px;
+        }
+        @media (min-width: 768px) {
+            .step-connector {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface": "#f7f9fb",
+                      "inverse-on-surface": "#eff1f3",
+                      "primary-fixed": "#e2dfff",
+                      "on-background": "#191c1e",
+                      "outline": "#777587",
+                      "surface-bright": "#f7f9fb",
+                      "on-secondary-container": "#00714d",
+                      "surface-variant": "#e0e3e5",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "on-primary-container": "#dad7ff",
+                      "on-surface": "#191c1e",
+                      "error-container": "#ffdad6",
+                      "on-tertiary-fixed-variant": "#3f465c",
+                      "on-tertiary-fixed": "#131b2e",
+                      "background": "#f7f9fb",
+                      "tertiary-fixed": "#dae2fd",
+                      "secondary": "#006c49",
+                      "inverse-surface": "#2d3133",
+                      "on-primary-fixed": "#0f0069",
+                      "on-error": "#ffffff",
+                      "surface-dim": "#d8dadc",
+                      "surface-container": "#eceef0",
+                      "outline-variant": "#c7c4d8",
+                      "tertiary": "#41485e",
+                      "error": "#ba1a1a",
+                      "on-surface-variant": "#464555",
+                      "secondary-fixed-dim": "#4edea3",
+                      "surface-container-highest": "#e0e3e5",
+                      "primary-container": "#4f46e5",
+                      "on-tertiary-container": "#d4dbf5",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "tertiary-container": "#586076",
+                      "secondary-fixed": "#6ffbbe",
+                      "secondary-container": "#6cf8bb",
+                      "on-primary": "#ffffff",
+                      "inverse-primary": "#c3c0ff",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-fixed": "#002113",
+                      "surface-container-high": "#e6e8ea",
+                      "on-error-container": "#93000a",
+                      "on-secondary-fixed-variant": "#005236",
+                      "surface-container-low": "#f2f4f6",
+                      "primary": "#3525cd",
+                      "tertiary-fixed-dim": "#bec6e0",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "surface-tint": "#4d44e3"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-desktop": "40px",
+                      "margin-mobile": "20px",
+                      "unit": "4px",
+                      "gutter-desktop": "24px",
+                      "container-max": "1440px",
+                      "gutter-mobile": "16px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": ["Geist"],
+                      "body-sm": ["Inter"],
+                      "display-lg": ["Geist"],
+                      "headline-md": ["Geist"],
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "code-sm": ["Geist"],
+                      "label-md": ["Geist"],
+                      "headline-lg": ["Geist"]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "code-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary-fixed selection:text-primary">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface w-full sticky top-0 z-50 shadow-sm border-b border-outline-variant dark:border-outline h-16">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop h-full">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">RecEngine AI</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors duration-200" href="#">Features</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors duration-200" href="#">Pricing</a>
+<a class="font-label-md text-label-md text-primary dark:text-primary-fixed-dim border-b-2 border-primary dark:border-primary-fixed-dim pb-1" href="#">How it Works</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-primary px-4 py-2 transition-opacity active:opacity-80">Login</button>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-6 py-2 rounded-lg hover:opacity-90 transition-all shadow-md">Get Started</button>
+</div>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-desktop py-12">
+<!-- Hero Section -->
+<section class="text-center mb-24 max-w-3xl mx-auto">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-fixed text-primary font-label-md text-label-md mb-6 uppercase tracking-wider">The RecoLayer Protocol</span>
+<h1 class="font-display-lg text-display-lg mb-6 text-on-surface">Precision Intelligence for Modern E-commerce</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">RecEngine AI transforms raw user behavior into high-conversion recommendations through a three-stage automated pipeline. Seamlessly integrate the power of predictive AI into your store in minutes.</p>
+</section>
+<!-- Process Visualization -->
+<div class="relative space-y-24 mb-32">
+<!-- Step 1 -->
+<div class="relative grid md:grid-cols-2 gap-12 items-center">
+<div class="step-connector hidden md:block"></div>
+<div class="order-2 md:order-1">
+<div class="glass-card p-8 rounded-xl shadow-sm border border-outline-variant relative z-10">
+<div class="flex items-center gap-4 mb-6">
+<span class="w-12 h-12 flex items-center justify-center rounded-full bg-primary text-on-primary font-bold text-xl">1</span>
+<h2 class="font-headline-lg text-headline-lg">Event Tracking</h2>
+</div>
+<p class="text-on-surface-variant mb-6 font-body-md">
+                            Our ultra-lightweight SDK captures granular interaction signals including views, cart additions, search intent, and scrolling depth. All data is anonymized and processed in high-velocity streams.
+                        </p>
+<div class="space-y-4">
+<h3 class="font-label-md text-label-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-lg" data-icon="code">code</span>
+                                SDK INITIALIZATION
+                            </h3>
+<div class="code-container">
+<span class="text-secondary">import</span> RecEngine <span class="text-secondary">from</span> <span class="text-on-primary-container">'@reco-layer/sdk'</span>;<br/><br/>
+<span class="text-outline">const</span> engine = <span class="text-secondary">new</span> RecEngine({<br/>
+                                  apiKey: <span class="text-on-primary-container">'reco_pk_live_8291'</span>,<br/>
+                                  environment: <span class="text-on-primary-container">'production'</span><br/>
+                                });<br/><br/>
+<span class="text-outline">// Track interaction</span><br/>
+                                engine.track(<span class="text-on-primary-container">'product_view'</span>, { id: <span class="text-on-primary-container">'sku-221'</span> });
+                            </div>
+</div>
+</div>
+</div>
+<div class="order-1 md:order-2">
+<img class="w-full h-80 object-cover rounded-xl shadow-lg" data-alt="A clean, minimalist 3D isometric illustration of a web browser interface with glowing data particles floating upwards into a digital cloud. The aesthetic is high-tech corporate with a palette of deep indigo, soft slate blues, and sharp white highlights. The lighting is soft and ambient, creating a sense of seamless data flow and modern software architecture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0GB7or0eTYRYpTBuiU-gdAAABrAxLvVtYOvbr8eqA8A7cuj6MKhL59lLpcs4O9sV_lNTgNWtdjRh_Ygo0pNFmq_0qkrGTXPBpxEenmdD2FQcGxXp9MRpSuiDNNJuMzVTXvcfKHj7ZUdKrPjeM_K81hn7gEbAP-kxqRR1uRTHBbPm2zUgFX-OD9M77rdyr4Nt-Nj8KXJnBgDBerwofpkgdpKF939WDgjLd15dNAIRJjIP7rqWEqAoIzCBdnJEOy6dzCwXo2OXlL0gy"/>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative grid md:grid-cols-2 gap-12 items-center">
+<div class="step-connector hidden md:block"></div>
+<div>
+<img class="w-full h-80 object-cover rounded-xl shadow-lg" data-alt="An abstract visualization of a neural network or AI processing engine. Glowing nodes are connected by intricate crystalline lines of light in shades of teal and indigo. The background is a sophisticated light-mode grey with subtle grid patterns. The image conveys intelligent processing, complex algorithms, and technical precision through clean geometric shapes and elegant light trails." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFImaWc0Oaxs7d_znZkuiiO5Fjegkmc-KjdjNFZn5w5j8wOWewAsETUO9WOoHYvmlc633Twan4eUNQceLgnBw0iqQtfgpakdO5DXqHCWn6VQwA2MkOjl6FTr1WbbVZlDOn7uyi8uEElmidWEKNIPbtzEUHfl8h-TtyE6eccvzIxK8W6rCglCIOmF-WxhVD9A5qniz1sCjNYoz-pMFjcpGaatm-yvAWHbVj9hc88BJjYBcWNPt3un1EH1FT_J7spWZH1oMnycmkUBZS"/>
+</div>
+<div class="relative z-10">
+<div class="glass-card p-8 rounded-xl shadow-sm border border-outline-variant">
+<div class="flex items-center gap-4 mb-6">
+<span class="w-12 h-12 flex items-center justify-center rounded-full bg-secondary text-on-secondary font-bold text-xl">2</span>
+<h2 class="font-headline-lg text-headline-lg">Intelligent Processing</h2>
+</div>
+<p class="text-on-surface-variant mb-6 font-body-md">
+                            Your raw event data enters our "Inference Layer." Our proprietary Transformer-based model analyzes real-time sessions against historical trends to identify purchase intent clusters and cross-sell opportunities.
+                        </p>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-4 bg-surface-container rounded-lg border border-outline-variant">
+<span class="material-symbols-outlined text-secondary block mb-2" data-icon="hub">hub</span>
+<span class="font-label-md text-label-md">Collaborative Filtering</span>
+</div>
+<div class="p-4 bg-surface-container rounded-lg border border-outline-variant">
+<span class="material-symbols-outlined text-secondary block mb-2" data-icon="psychology">psychology</span>
+<span class="font-label-md text-label-md">Intent Prediction</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="relative grid md:grid-cols-2 gap-12 items-center">
+<div class="relative z-10 order-2 md:order-1">
+<div class="glass-card p-8 rounded-xl shadow-sm border border-outline-variant">
+<div class="flex items-center gap-4 mb-6">
+<span class="w-12 h-12 flex items-center justify-center rounded-full bg-primary-container text-on-primary-container font-bold text-xl">3</span>
+<h2 class="font-headline-lg text-headline-lg">Real-time API</h2>
+</div>
+<p class="text-on-surface-variant mb-6 font-body-md">
+                            Recommendations are served via a globally distributed GraphQL API with &lt;100ms latency. The results are injected dynamically into your storefront widgets or via custom headless implementations.
+                        </p>
+<div class="bg-inverse-surface p-4 rounded-lg flex items-center justify-between text-surface">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed animate-pulse"></span>
+<span class="font-code-sm text-code-sm">GET /v1/recommendations/{{userId}}</span>
+</div>
+<span class="text-xs opacity-60">200 OK</span>
+</div>
+</div>
+</div>
+<div class="order-1 md:order-2">
+<img class="w-full h-80 object-cover rounded-xl shadow-lg" data-alt="A premium e-commerce product detail page mockup featuring a 'Recommended For You' section at the bottom. The products are displayed in clean white cards with subtle shadows. The layout is spacious and corporate, using the Geist and Inter typefaces. Soft shadows and a neutral color palette highlight the efficiency and clarity of the recommendation engine's output in a real-world scenario." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDW8CdO6i40QnLyhVEt18U5cU90UWzKn2-2_Z90P-09q73P11gVJfG29MRbRBwqwdXiWmV7lJxEErXe2GEY9L3qSzPrfMPXqyfBmtU2swZ3PMMtX2VxWyO4uCPJDKFJOazLj2UsdgmyhLPR7kiyu4QZogxxw3cJ2BI2wgAqG0xTXrfFpERRBZGo9acJ_dFODXAPk39YW3vOIZhva4DXAkU5Sukejqk7w6gvVdgZAaxvXTqkNC8gmJGlQtDXuXHid71ocKDbQzpUrqKW"/>
+</div>
+</div>
+</div>
+<!-- Data Flow Diagram Section -->
+<section class="bg-surface-container-low rounded-2xl p-12 mb-32 border border-outline-variant overflow-hidden relative">
+
+<div class="relative z-10 text-center mb-12">
+<h2 class="font-headline-lg text-headline-lg mb-4">Unified Data Architecture</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto">A visual representation of how your data travels from client-side interaction to server-side intelligence.</p>
+</div>
+<div class="relative grid grid-cols-1 lg:grid-cols-5 gap-8 items-center max-w-4xl mx-auto">
+<!-- Node 1 -->
+<div class="flex flex-col items-center gap-3 p-6 bg-white rounded-xl shadow-sm border border-outline-variant">
+<div class="w-14 h-14 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl" data-icon="devices">devices</span>
+</div>
+<span class="font-label-md text-label-md">Storefront</span>
+</div>
+<!-- Arrow -->
+<div class="hidden lg:flex justify-center">
+<span class="material-symbols-outlined text-outline-variant text-4xl" data-icon="trending_flat">trending_flat</span>
+</div>
+<!-- Node 2 -->
+<div class="flex flex-col items-center gap-3 p-6 bg-white rounded-xl shadow-sm border border-outline-variant scale-110">
+<div class="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-4xl" data-icon="storage">storage</span>
+</div>
+<span class="font-label-md text-label-md">RecEngine Core</span>
+</div>
+<!-- Arrow -->
+<div class="hidden lg:flex justify-center">
+<span class="material-symbols-outlined text-outline-variant text-4xl" data-icon="trending_flat">trending_flat</span>
+</div>
+<!-- Node 3 -->
+<div class="flex flex-col items-center gap-3 p-6 bg-white rounded-xl shadow-sm border border-outline-variant">
+<div class="w-14 h-14 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-3xl" data-icon="bolt">bolt</span>
+</div>
+<span class="font-label-md text-label-md">Real-time Feed</span>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="bg-primary text-on-primary rounded-2xl p-12 text-center mb-16 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-full opacity-20 pointer-events-none">
+
+</div>
+<div class="relative z-10">
+<h2 class="font-display-lg text-display-lg mb-6">Ready to scale your performance?</h2>
+<p class="font-body-lg text-body-lg mb-10 opacity-90 max-w-2xl mx-auto">Join 500+ merchants using RecEngine AI to drive a 24% average increase in AOV. Get your API keys in under 5 minutes.</p>
+<div class="flex flex-wrap justify-center gap-4">
+<button class="bg-white text-primary font-label-md text-label-md px-8 py-4 rounded-lg hover:shadow-xl transition-all font-bold">Start Free Trial</button>
+<button class="bg-primary-container text-on-primary-container font-label-md text-label-md px-8 py-4 rounded-lg hover:bg-opacity-80 transition-all font-bold border border-on-primary-container/20">Talk to Sales</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-inverse-surface w-full py-12 border-t border-outline-variant dark:border-outline">
+<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="flex flex-col gap-4">
+<span class="font-label-md text-label-md font-bold text-on-surface dark:text-inverse-on-surface">RecEngine AI</span>
+<p class="text-on-surface-variant dark:text-surface-variant font-body-sm text-body-sm max-w-xs">Building the next generation of predictive infrastructure for high-growth commerce.</p>
+<span class="text-on-surface-variant dark:text-surface-variant font-body-sm text-body-sm">© 2024 RecEngine AI. All rights reserved.</span>
+</div>
+<div class="flex gap-12 md:justify-end">
+<div class="flex flex-col gap-3">
+<span class="font-label-md text-label-md font-bold">Company</span>
+<a class="text-on-surface-variant dark:text-surface-variant font-body-sm text-body-sm hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-body-sm text-body-sm hover:text-primary transition-colors" href="#">Terms of Service</a>
+</div>
+<div class="flex flex-col gap-3">
+<span class="font-label-md text-label-md font-bold">Support</span>
+<a class="text-on-surface-variant dark:text-surface-variant font-body-sm text-body-sm hover:text-primary transition-colors" href="#">Security</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-body-sm text-body-sm hover:text-primary transition-colors" href="#">Status</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interaction for scroll reveals
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            observer.observe(card);
+        });
+    </script>
+</body></html>

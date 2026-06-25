@@ -1,9 +1,7 @@
 import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
 import neo4j from 'neo4j-driver';
 
-import { Recommendation, RecommendationStrategy } from './entities/recommendation.entity';
+import { RecommendationStrategy } from './entities/recommendation.entity';
 import { Neo4jService } from '../../database/neo4j/neo4j.service';
 import { RecommendedProduct } from './interfaces/recommended-product.interface';
 
@@ -11,10 +9,7 @@ export { RecommendedProduct };
 
 @Injectable()
 export class RecommendationService {
-  constructor(
-    @InjectRepository(Recommendation) private readonly recoRepo: Repository<Recommendation>,
-    private readonly neo4j: Neo4jService,
-  ) {}
+  constructor(private readonly neo4j: Neo4jService) {}
 
   async getRecommendations(
     tenantId: string,
@@ -27,8 +22,7 @@ export class RecommendationService {
       this.similarUsers(tenantId, userId, limit),
     ]);
 
-    const merged = this.mergeAndRank([...fbt, ...similar], limit);
-    return merged;
+    return this.mergeAndRank([...fbt, ...similar], limit);
   }
 
   private async frequentlyBoughtTogether(
@@ -79,7 +73,6 @@ export class RecommendationService {
 
   private mergeAndRank(items: RecommendedProduct[], limit: number): RecommendedProduct[] {
     const scoreMap = new Map<string, RecommendedProduct>();
-
     for (const item of items) {
       const existing = scoreMap.get(item.productId);
       if (existing) {
@@ -88,7 +81,6 @@ export class RecommendationService {
         scoreMap.set(item.productId, { ...item });
       }
     }
-
     return [...scoreMap.values()].sort((a, b) => b.score - a.score).slice(0, limit);
   }
 }

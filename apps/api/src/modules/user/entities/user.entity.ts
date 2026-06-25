@@ -9,8 +9,9 @@ import {
 
 export enum UserRole {
   ADMIN = 'admin',
-  OWNER = 'owner',
-  MEMBER = 'member',
+  DEVELOPER = 'developer',
+  ANALYST = 'analyst',
+  VIEWER = 'viewer',
 }
 
 @Entity('users')
@@ -28,11 +29,11 @@ export class User {
   @Column({ select: false })
   password: string;
 
-  @Column({ type: 'enum', enum: UserRole, default: UserRole.OWNER })
-  role: UserRole;
+  @Column({ nullable: true, length: 20 })
+  mobile: string;
 
-  @Column()
-  tenantId: string;
+  @Column({ type: 'enum', enum: UserRole, default: UserRole.ADMIN })
+  role: UserRole;
 
   @Column({ default: true })
   isActive: boolean;

@@ -1,13 +1,11 @@
 import { Module } from '@nestjs/common';
-import { TypeOrmModule } from '@nestjs/typeorm';
 
 import { TenantController } from './tenant.controller';
 import { TenantService } from './tenant.service';
-import { Tenant } from './entities/tenant.entity';
-import { ApiKey } from './entities/api-key.entity';
+import { PlatformDatabaseModule } from '../../database/platform/platform-database.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Tenant, ApiKey])],
+  imports: [PlatformDatabaseModule],
   controllers: [TenantController],
   providers: [TenantService],
   exports: [TenantService],

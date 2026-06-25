@@ -20,12 +20,24 @@ async function bootstrap() {
   app.use(helmet());
   app.use(compression());
 
-  // CORS
+  // CORS — allow explicit origins + any subdomain of the app domain
+  const appDomain = config.get<string>('appDomain', 'recolayer.app');
+  const escapedDomain = appDomain.replace(/\./g, '\\.');
+  // Matches apex (recolayer.app) and any subdomain (aura.recolayer.app), with or without port
+  const domainPattern = new RegExp(`^https?://([a-z0-9]+\\.)?${escapedDomain}(:\\d+)?$`);
+
   app.enableCors({
-    origin: [
-      config.get('DASHBOARD_URL', 'http://localhost:3000'),
-      config.get('STORE_URL', 'http://localhost:3002'),
-    ],
+    origin: (origin, callback) => {
+      const allowed = [
+        config.get('DASHBOARD_URL', 'http://localhost:3000'),
+        config.get('STORE_URL', 'http://localhost:3002'),
+      ];
+      if (!origin || allowed.includes(origin) || domainPattern.test(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error(`Origin ${origin} not allowed`));
+      }
+    },
     credentials: true,
   });
 

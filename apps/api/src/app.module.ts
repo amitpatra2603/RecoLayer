@@ -1,10 +1,12 @@
-import { Module } from '@nestjs/common';
+import { MiddlewareConsumer, Module, NestModule, RequestMethod } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { ThrottlerModule } from '@nestjs/throttler';
 
 import { AppController } from './app.controller';
-import { DatabaseModule } from './database/postgres/database.module';
+import { PlatformDatabaseModule } from './database/platform/platform-database.module';
+import { TenantDatabaseModule } from './database/tenant/tenant-db-manager.module';
 import { Neo4jModule } from './database/neo4j/neo4j.module';
+import { TenantContextMiddleware } from './common/middleware/tenant-context.middleware';
 import { AuthModule } from './modules/auth/auth.module';
 import { TenantModule } from './modules/tenant/tenant.module';
 import { UserModule } from './modules/user/user.module';
@@ -25,7 +27,8 @@ import configuration from './config/configuration';
       { name: 'short', ttl: 1000, limit: 20 },
       { name: 'long', ttl: 60000, limit: 200 },
     ]),
-    DatabaseModule,
+    PlatformDatabaseModule,
+    TenantDatabaseModule,
     Neo4jModule,
     AuthModule,
     TenantModule,
@@ -37,4 +40,10 @@ import configuration from './config/configuration';
   ],
   controllers: [AppController],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer) {
+    consumer
+      .apply(TenantContextMiddleware)
+      .forRoutes({ path: '*', method: RequestMethod.ALL });
+  }
+}

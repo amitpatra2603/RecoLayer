@@ -3,11 +3,7 @@ import {
   PrimaryGeneratedColumn,
   Column,
   CreateDateColumn,
-  ManyToOne,
-  JoinColumn,
 } from 'typeorm';
-
-import { Tenant } from './tenant.entity';
 
 @Entity('api_keys')
 export class ApiKey {
@@ -25,13 +21,6 @@ export class ApiKey {
 
   @Column({ nullable: true, type: 'timestamptz' })
   lastUsedAt: Date;
-
-  @Column()
-  tenantId: string;
-
-  @ManyToOne(() => Tenant, (tenant) => tenant.apiKeys, { onDelete: 'CASCADE' })
-  @JoinColumn({ name: 'tenantId' })
-  tenant: Tenant;
 
   @CreateDateColumn()
   createdAt: Date;

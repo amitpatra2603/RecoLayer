@@ -14,13 +14,10 @@ export enum RecommendationStrategy {
 }
 
 @Entity('recommendations')
-@Index(['tenantId', 'userId', 'strategy'])
+@Index(['userId', 'strategy'])
 export class Recommendation {
   @PrimaryGeneratedColumn('uuid')
   id: string;
-
-  @Column()
-  tenantId: string;
 
   @Column({ nullable: true })
   userId: string;

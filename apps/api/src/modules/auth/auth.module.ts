@@ -7,12 +7,16 @@ import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
 import { JwtStrategy } from './strategies/jwt.strategy';
 import { UserModule } from '../user/user.module';
-import { TenantModule } from '../tenant/tenant.module';
+import { EmailModule } from '../email/email.module';
+import { PlatformDatabaseModule } from '../../database/platform/platform-database.module';
+import { TenantDatabaseModule } from '../../database/tenant/tenant-db-manager.module';
 
 @Module({
   imports: [
     UserModule,
-    TenantModule,
+    EmailModule,
+    PlatformDatabaseModule,
+    TenantDatabaseModule,
     PassportModule.register({ defaultStrategy: 'jwt' }),
     JwtModule.registerAsync({
       imports: [ConfigModule],

@@ -12,6 +12,7 @@ import {
   ParseUUIDPipe,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth, ApiResponse, ApiParam } from '@nestjs/swagger';
+import { DataSource } from 'typeorm';
 
 import { CatalogService } from './catalog.service';
 import { CreateProductDto } from './dto/create-product.dto';
@@ -19,6 +20,7 @@ import { ListProductsDto } from './dto/list-products.dto';
 import { ProductResponseDto, PaginatedProductsDto } from './dto/product-response.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
+import { TenantDb } from '../../common/decorators/tenant-db.decorator';
 
 @ApiTags('Catalog')
 @ApiBearerAuth()
@@ -31,50 +33,51 @@ export class CatalogController {
   @Post()
   @Version('1')
   @ApiOperation({ summary: 'Create a product' })
-  @ApiResponse({ status: 201, description: 'Product created', type: ProductResponseDto })
-  create(@CurrentUser() user: { tenantId: string }, @Body() dto: CreateProductDto) {
-    return this.catalogService.createProduct(user.tenantId, dto);
+  @ApiResponse({ status: 201, type: ProductResponseDto })
+  create(
+    @TenantDb() ds: DataSource,
+    @CurrentUser() user: { tenantId: string },
+    @Body() dto: CreateProductDto,
+  ) {
+    return this.catalogService.createProduct(ds, user.tenantId, dto);
   }
 
   @Get()
   @Version('1')
   @ApiOperation({ summary: 'List products' })
-  @ApiResponse({ status: 200, description: 'Paginated product list', type: PaginatedProductsDto })
-  findAll(@CurrentUser() user: { tenantId: string }, @Query() query: ListProductsDto) {
-    return this.catalogService.findAll(user.tenantId, query.page, query.limit);
+  @ApiResponse({ status: 200, type: PaginatedProductsDto })
+  findAll(@TenantDb() ds: DataSource, @Query() query: ListProductsDto) {
+    return this.catalogService.findAll(ds, query.page, query.limit);
   }
 
   @Get(':id')
   @Version('1')
   @ApiOperation({ summary: 'Get a product by ID' })
   @ApiParam({ name: 'id', description: 'Product UUID' })
-  @ApiResponse({ status: 200, description: 'Product details', type: ProductResponseDto })
+  @ApiResponse({ status: 200, type: ProductResponseDto })
   @ApiResponse({ status: 404, description: 'Product not found' })
-  findOne(@CurrentUser() user: { tenantId: string }, @Param('id', ParseUUIDPipe) id: string) {
-    return this.catalogService.findById(id, user.tenantId);
+  findOne(@TenantDb() ds: DataSource, @Param('id', ParseUUIDPipe) id: string) {
+    return this.catalogService.findById(ds, id);
   }
 
   @Put(':id')
   @Version('1')
   @ApiOperation({ summary: 'Update a product' })
   @ApiParam({ name: 'id', description: 'Product UUID' })
-  @ApiResponse({ status: 200, description: 'Updated product', type: ProductResponseDto })
-  @ApiResponse({ status: 404, description: 'Product not found' })
+  @ApiResponse({ status: 200, type: ProductResponseDto })
   update(
-    @CurrentUser() user: { tenantId: string },
+    @TenantDb() ds: DataSource,
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: Partial<CreateProductDto>,
   ) {
-    return this.catalogService.update(id, user.tenantId, dto);
+    return this.catalogService.update(ds, id, dto);
   }
 
   @Delete(':id')
   @Version('1')
-  @ApiOperation({ summary: 'Soft-delete a product (sets isActive = false)' })
+  @ApiOperation({ summary: 'Soft-delete a product' })
   @ApiParam({ name: 'id', description: 'Product UUID' })
-  @ApiResponse({ status: 200, description: 'Product deactivated' })
-  @ApiResponse({ status: 404, description: 'Product not found' })
-  remove(@CurrentUser() user: { tenantId: string }, @Param('id', ParseUUIDPipe) id: string) {
-    return this.catalogService.remove(id, user.tenantId);
+  remove(@TenantDb() ds: DataSource, @Param('id', ParseUUIDPipe) id: string) {
+    return this.catalogService.remove(ds, id);
   }
 }

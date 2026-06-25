@@ -1,10 +1,11 @@
-import { Controller, Get, Query, UseGuards, Version } from '@nestjs/common';
+import { Controller, Get, Query, UseGuards, Version, Req } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiSecurity, ApiResponse } from '@nestjs/swagger';
+import { Request } from 'express';
 
 import { RecommendationService } from './recommendation.service';
 import { GetRecommendationsDto } from './dto/get-recommendations.dto';
 import { ApiKeyGuard } from '../../common/guards/api-key.guard';
-import { TenantId } from '../../common/decorators/tenant-id.decorator';
+import { TenantRequest } from '../../common/middleware/tenant-context.middleware';
 
 @ApiTags('Recommendations')
 @ApiSecurity('tenant-api-key')
@@ -18,27 +19,10 @@ export class RecommendationController {
   @Version('1')
   @ApiOperation({
     summary: 'Get recommendations for a user',
-    description:
-      'Returns a ranked list of product IDs. Pass `productId` to include frequently-bought-together results. Requires `x-api-key` header.',
+    description: 'Returns a ranked list of product IDs. Requires `x-api-key` header.',
   })
-  @ApiResponse({
-    status: 200,
-    description: 'Ranked recommendation list',
-    schema: {
-      type: 'array',
-      items: {
-        properties: {
-          productId: { type: 'string' },
-          score: { type: 'number' },
-          strategy: {
-            type: 'string',
-            enum: ['frequently_bought_together', 'similar_users', 'trending', 'personalized'],
-          },
-        },
-      },
-    },
-  })
-  getRecommendations(@TenantId() tenantId: string, @Query() query: GetRecommendationsDto) {
+  getRecommendations(@Req() req: Request, @Query() query: GetRecommendationsDto) {
+    const tenantId = (req as TenantRequest).tenantId;
     return this.recommendationService.getRecommendations(
       tenantId,
       query.userId,

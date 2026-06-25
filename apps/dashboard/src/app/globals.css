@@ -4,16 +4,69 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-  }
+    /* shadcn/ui CSS variable tokens — mapped to Kinetic Intelligence palette */
+    --background: 210 25% 97%;       /* #f7f9fb surface */
+    --foreground: 210 9% 10%;        /* #191c1e on-surface */
 
+    --card: 0 0% 100%;               /* #ffffff */
+    --card-foreground: 210 9% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 9% 10%;
+
+    --primary: 246 73% 49%;          /* #3525cd */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 11% 96%;        /* #f2f4f6 surface-container-low */
+    --secondary-foreground: 210 9% 10%;
+
+    --muted: 210 11% 93%;            /* #eceef0 surface-container */
+    --muted-foreground: 247 14% 30%; /* #464555 on-surface-variant */
+
+    --accent: 250 100% 94%;          /* #e2dfff primary-fixed */
+    --accent-foreground: 246 73% 49%;
+
+    --destructive: 0 73% 41%;        /* #ba1a1a error */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 250 20% 82%;           /* #c7c4d8 outline-variant */
+    --input: 250 20% 82%;
+    --ring: 246 73% 49%;             /* #4f46e5 primary */
+
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
   * {
     @apply border-border;
   }
 
   body {
-    @apply bg-background text-foreground;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    @apply bg-ki-surface text-ki-on-surface antialiased;
+    font-family: var(--font-inter), system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-geist), system-ui, sans-serif;
+  }
+}
+
+/* Kinetic Intelligence glass card utility */
+@layer components {
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-ki-outline-variant/50;
+  }
+
+  .hero-gradient {
+    background: radial-gradient(circle at 50% 50%, #e2dfff 0%, #f7f9fb 100%);
+  }
+
+  .bento-item {
+    @apply transition-transform duration-300;
+  }
+
+  .bento-item:hover {
+    transform: translateY(-4px);
   }
 }

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login | RecoLayer</title>
+<!-- Google Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#f7f9fb",
+                    "inverse-on-surface": "#eff1f3",
+                    "primary-fixed": "#e2dfff",
+                    "on-background": "#191c1e",
+                    "outline": "#777587",
+                    "surface-bright": "#f7f9fb",
+                    "on-secondary-container": "#00714d",
+                    "surface-variant": "#e0e3e5",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "on-primary-container": "#dad7ff",
+                    "on-surface": "#191c1e",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#3f465c",
+                    "on-tertiary-fixed": "#131b2e",
+                    "background": "#f7f9fb",
+                    "tertiary-fixed": "#dae2fd",
+                    "secondary": "#006c49",
+                    "inverse-surface": "#2d3133",
+                    "on-primary-fixed": "#0f0069",
+                    "on-error": "#ffffff",
+                    "surface-dim": "#d8dadc",
+                    "surface-container": "#eceef0",
+                    "outline-variant": "#c7c4d8",
+                    "tertiary": "#41485e",
+                    "error": "#ba1a1a",
+                    "on-surface-variant": "#464555",
+                    "secondary-fixed-dim": "#4edea3",
+                    "surface-container-highest": "#e0e3e5",
+                    "primary-container": "#4f46e5",
+                    "on-tertiary-container": "#d4dbf5",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "tertiary-container": "#586076",
+                    "secondary-fixed": "#6ffbbe",
+                    "secondary-container": "#6cf8bb",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#c3c0ff",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#002113",
+                    "surface-container-high": "#e6e8ea",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#005236",
+                    "surface-container-low": "#f2f4f6",
+                    "primary": "#3525cd",
+                    "tertiary-fixed-dim": "#bec6e0",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "surface-tint": "#4d44e3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-desktop": "40px",
+                    "margin-mobile": "20px",
+                    "unit": "4px",
+                    "gutter-desktop": "24px",
+                    "container-max": "1440px",
+                    "gutter-mobile": "16px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Geist"],
+                    "body-sm": ["Inter"],
+                    "display-lg": ["Geist"],
+                    "headline-md": ["Geist"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "code-sm": ["Geist"],
+                    "label-md": ["Geist"],
+                    "headline-lg": ["Geist"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "code-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #f7f9fb; color: #191c1e; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .auth-transition {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.5);
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md antialiased overflow-hidden">
+<main class="flex min-h-screen w-full">
+<!-- Brand/Illustration Side (Desktop) -->
+<section class="hidden lg:flex w-1/2 relative flex-col justify-between p-margin-desktop bg-primary overflow-hidden">
+<!-- Background Decoration -->
+<div class="absolute inset-0 z-0">
+
+</div>
+<!-- Content Overlay -->
+<div class="relative z-10">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 bg-primary-fixed rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">layers</span>
+</div>
+<span class="font-headline-md text-headline-md font-bold text-on-primary">RecoLayer</span>
+</div>
+</div>
+<div class="relative z-10 max-w-xl">
+<h1 class="font-display-lg text-display-lg text-on-primary mb-6">Scale your logic with kinetic intelligence.</h1>
+<p class="font-body-lg text-body-lg text-primary-fixed-dim leading-relaxed">
+                    Deploy high-performance recommendation engines in minutes. Our infrastructure handles the data density so you can focus on the conversion.
+                </p>
+<!-- Performance Bento-ish Preview -->
+<div class="mt-12 grid grid-cols-2 gap-4">
+<div class="glass-card p-4 rounded-xl flex flex-col gap-2">
+<span class="font-label-md text-label-md text-on-primary opacity-70">Latency</span>
+<span class="font-headline-md text-headline-md text-on-primary">42ms</span>
+<div class="h-1 w-full bg-secondary-container/20 rounded-full overflow-hidden">
+<div class="h-full bg-secondary-fixed w-3/4"></div>
+</div>
+</div>
+<div class="glass-card p-4 rounded-xl flex flex-col gap-2">
+<span class="font-label-md text-label-md text-on-primary opacity-70">Throughput</span>
+<span class="font-headline-md text-headline-md text-on-primary">12k/s</span>
+<div class="flex items-center gap-1 text-secondary-fixed-dim text-sm">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span>+18%</span>
+</div>
+</div>
+</div>
+</div>
+<div class="relative z-10 flex gap-6">
+<div class="flex -space-x-3">
+<img class="w-10 h-10 rounded-full border-2 border-primary object-cover" data-alt="Close-up professional portrait of a tech executive in a brightly lit, modern office environment with soft bokeh background. Corporate photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjPRWLh_xRbjRdf6ad36Tiqq0gq28jMFZESFOB8gahKEJN6CYUnkZHNyaSwJY1o5cNpbJwSDbU2uIXI98FpMYDjTrxxFDlPzAmw6uZ5MOXvQehyO0_38dnfjdwYxRBNl_q2E7vbhHOKdsILBVyW3J1OOayFow-ydIabkENiHAh7RzXhojb6SJg1k0XwPos13OOKxNFRm7l5D1Gxz-7XJH7Ribxkft6LdybSxlF9-fVZGWJZhaelnlqzDF2Fpe02AM7cgaadYcjDklp"/>
+<img class="w-10 h-10 rounded-full border-2 border-primary object-cover" data-alt="Close-up professional portrait of a software developer with glasses, working in a high-tech lab setting with cool blue ambient lighting. High-end editorial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-EblEaR4buwAGyZrl-Q4o3uC4udTrY7_jJ-AjelAbLhY9RIGb2owh9C1JeZZERLVdWs_TdpsHdzEIa82GrREWDbjkWvFxeTDXPCqoPdededkf8Sp5ORVVPr_btZrenj33864MtB7GGOVItCRN861oin0PVzbH-ybFHMW8fKoRIAaya6KdjTR27bDfT3c2xxchkKOUWauBOgANvbNSqIn_wdzFJX0y1Xc2CEww790EFlt2DO5_r3sEWishb5szf27Cz5Ro9K2p1Knh"/>
+<img class="w-10 h-10 rounded-full border-2 border-primary object-cover" data-alt="Close-up professional portrait of a female data scientist smiling warmly in a minimalist white-walled studio. Clean, modern light-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGi6O6glcAqSmFtt9mLnUutLjX7I1b_D8S8BqqCMfA83UUV4ruNgCoCSNY7xeH3QxObVxb2_EUtCmRGq7Yvo9BAfBzz_S6BI6__a85L2yTeLnjVrv2-eKZ_qTtJOMoxh0fUchFeC9wLU0AKhPkOks1IJcyDPdPoHgN24gGZ8FV6KLEB5rSOR1SOp0axDhdRxTKH4FnJn4cRT5UVJVkDplz5GdTQBF8Z7GAYELpC_iSQmIS_UBBLXWH6_Eg7NBdpObT1RLz4NqxD11T"/>
+</div>
+<p class="font-body-sm text-body-sm text-on-primary/80 self-center">Joined by 2,000+ top tier merchants</p>
+</div>
+</section>
+<!-- Auth Form Side -->
+<section class="w-full lg:w-1/2 bg-surface flex items-center justify-center p-6 md:p-margin-desktop relative">
+<!-- Mobile Brand Header -->
+<div class="absolute top-8 left-8 lg:hidden flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl">layers</span>
+<span class="font-headline-md text-headline-md font-bold text-primary">RecoLayer</span>
+</div>
+<div class="w-full max-w-md space-y-8 auth-transition" id="auth-container">
+<div class="text-center lg:text-left">
+<h2 class="font-headline-lg text-headline-lg text-on-surface" id="auth-title">Welcome back</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2" id="auth-subtitle">Please enter your details to sign in.</p>
+</div>
+<!-- Social Logins -->
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-2 py-3 px-4 rounded-lg border border-outline-variant hover:bg-surface-container-low transition-all duration-200 active:scale-[0.98]">
+<svg class="w-5 h-5" viewbox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path><path d="M12 5.38c1.62 0 3.06.56 4.21 1.66l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+</svg>
+<span class="font-label-md text-label-md">Google</span>
+</button>
+<button class="flex items-center justify-center gap-2 py-3 px-4 rounded-lg border border-outline-variant hover:bg-surface-container-low transition-all duration-200 active:scale-[0.98]">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>
+</svg>
+<span class="font-label-md text-label-md">GitHub</span>
+</button>
+</div>
+<div class="relative flex items-center py-2">
+<div class="flex-grow border-t border-outline-variant"></div>
+<span class="flex-shrink mx-4 font-label-md text-label-md text-on-surface-variant/60">OR CONTINUE WITH EMAIL</span>
+<div class="flex-grow border-t border-outline-variant"></div>
+</div>
+<!-- Form -->
+<form class="space-y-5" onsubmit="return false;">
+<div class="space-y-1.5" id="name-field-container" style="display: none;">
+<label class="font-label-md text-label-md text-on-surface" for="name">Full Name</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">person</span>
+<input class="w-full pl-10 pr-4 py-3 rounded-lg border border-outline-variant bg-surface focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all duration-200 placeholder:text-on-surface-variant/40" id="name" placeholder="John Doe" type="text"/>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="email">Email Address</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">mail</span>
+<input class="w-full pl-10 pr-4 py-3 rounded-lg border border-outline-variant bg-surface focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all duration-200 placeholder:text-on-surface-variant/40" id="email" placeholder="name@company.com" type="email"/>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md text-on-surface" for="password">Password</label>
+<a class="font-label-md text-label-md text-primary hover:underline" href="#" id="forgot-password">Forgot password?</a>
+</div>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">lock</span>
+<input class="w-full pl-10 pr-10 py-3 rounded-lg border border-outline-variant bg-surface focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all duration-200 placeholder:text-on-surface-variant/40" id="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface" type="button">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+</div>
+<div class="flex items-center gap-2" id="terms-container" style="display: none;">
+<input class="w-4 h-4 rounded text-primary focus:ring-primary border-outline-variant" id="terms" type="checkbox"/>
+<label class="font-body-sm text-body-sm text-on-surface-variant" for="terms">I agree to the <a class="text-primary hover:underline" href="#">Terms of Service</a> and <a class="text-primary hover:underline" href="#">Privacy Policy</a>.</label>
+</div>
+<button class="w-full bg-primary text-on-primary py-3.5 rounded-lg font-label-md text-label-md font-bold shadow-lg shadow-primary/20 hover:bg-primary-container hover:shadow-xl transition-all duration-300 active:scale-[0.99] flex items-center justify-center gap-2" id="submit-btn">
+<span>Sign in</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</form>
+<p class="text-center font-body-md text-body-md text-on-surface-variant">
+<span id="switch-text">Don't have an account?</span>
+<button class="text-primary font-bold hover:underline ml-1" id="switch-mode-btn">Create account</button>
+</p>
+</div>
+<!-- Subtle Grid Background -->
+<div class="absolute inset-0 pointer-events-none opacity-[0.03]" style="background-image: radial-gradient(#3525cd 1px, transparent 1px); background-size: 24px 24px;"></div>
+</section>
+</main>
+<script>
+        const modeBtn = document.getElementById('switch-mode-btn');
+        const nameField = document.getElementById('name-field-container');
+        const termsContainer = document.getElementById('terms-container');
+        const title = document.getElementById('auth-title');
+        const subtitle = document.getElementById('auth-subtitle');
+        const submitBtn = document.getElementById('submit-btn');
+        const switchText = document.getElementById('switch-text');
+        const forgotPassword = document.getElementById('forgot-password');
+        const container = document.getElementById('auth-container');
+
+        let isLogin = true;
+
+        modeBtn.addEventListener('click', () => {
+            isLogin = !isLogin;
+            
+            // Start exit animation
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(10px)';
+
+            setTimeout(() => {
+                if (isLogin) {
+                    title.innerText = 'Welcome back';
+                    subtitle.innerText = 'Please enter your details to sign in.';
+                    submitBtn.querySelector('span:first-child').innerText = 'Sign in';
+                    switchText.innerText = "Don't have an account?";
+                    modeBtn.innerText = 'Create account';
+                    nameField.style.display = 'none';
+                    termsContainer.style.display = 'none';
+                    forgotPassword.style.visibility = 'visible';
+                } else {
+                    title.innerText = 'Create your account';
+                    subtitle.innerText = 'Start building your kinetic engines today.';
+                    submitBtn.querySelector('span:first-child').innerText = 'Create account';
+                    switchText.innerText = "Already have an account?";
+                    modeBtn.innerText = 'Sign in';
+                    nameField.style.display = 'block';
+                    termsContainer.style.display = 'flex';
+                    forgotPassword.style.visibility = 'hidden';
+                }
+                
+                // Entrance animation
+                container.style.opacity = '1';
+                container.style.transform = 'translateY(0)';
+            }, 250);
+        });
+
+        // Micro-interaction for submit button
+        submitBtn.addEventListener('mousedown', () => {
+            submitBtn.style.transform = 'scale(0.98)';
+        });
+        submitBtn.addEventListener('mouseup', () => {
+            submitBtn.style.transform = 'scale(1)';
+        });
+
+        // Floating label simulation focus
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.parentElement.classList.add('focused');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.parentElement.classList.remove('focused');
+            });
+        });
+    </script>
+</body></html>

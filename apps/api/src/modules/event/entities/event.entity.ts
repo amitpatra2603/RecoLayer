@@ -18,14 +18,11 @@ export enum EventType {
 }
 
 @Entity('events')
-@Index(['tenantId', 'userId', 'createdAt'])
-@Index(['tenantId', 'productId', 'type'])
+@Index(['userId', 'createdAt'])
+@Index(['productId', 'type'])
 export class Event {
   @PrimaryGeneratedColumn('uuid')
   id: string;
-
-  @Column()
-  tenantId: string;
 
   @Index()
   @Column({ nullable: true })
